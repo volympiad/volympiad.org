@@ -45,7 +45,9 @@ const panelOf = (page: Page, name: string) =>
 
 test('header, footer and a panel each lead to every site', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Virtual Olympiad');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+		'Olympiad problems, all in one place'
+	);
 
 	for (const { name, url, links } of products) {
 		const panel = panelOf(page, `Virtual Olympiad ${name}`);
@@ -56,6 +58,7 @@ test('header, footer and a panel each lead to every site', async ({ page }) => {
 			);
 		}
 		await expect(panel.getByRole('link')).toHaveCount(Object.keys(links).length);
+		await expect(panel.locator('svg')).toBeVisible();
 		for (const landmark of ['banner', 'contentinfo'] as const) {
 			await expect(
 				page.getByRole(landmark).getByRole('link', { name, exact: true })
@@ -103,7 +106,12 @@ test('the famous problem is typeset, credited and linked to its page', async ({ 
 		);
 	}
 	await expect(problem.locator('.katex')).toHaveCount(5);
-	await expect(problem).toContainText('© International Mathematical Olympiad');
+	// as the Database has it, whose page is one click away
+	await expect(problem).toContainText('is a perfect square.');
+	await expect(problem).toContainText('Difficulty 9.3 out of 10 (an estimate)');
+	await expect(problem).toContainText(
+		'© International Mathematical Olympiad. The story of this problem is told in Arthur Engel’s'
+	);
 });
 
 test('it says how to contribute', async ({ page }) => {
@@ -153,10 +161,13 @@ test('an unknown address gets a 404 page with a way back', async ({ page }) => {
 });
 
 for (const { width, height, visible } of [
+	{ width: 1920, height: 1000, visible: ['Database', 'Judge', 'Arena'] },
 	{ width: 1280, height: 860, visible: ['Database', 'Judge', 'Arena'] },
 	{ width: 1024, height: 768, visible: ['Database', 'Judge', 'Arena'] },
 	{ width: 768, height: 1024, visible: ['Database', 'Judge', 'Arena'] },
-	{ width: 360, height: 740, visible: ['Database', 'Judge'] }
+	{ width: 360, height: 740, visible: ['Database', 'Judge'] },
+	// also a desktop window of 1280 px at a zoom of 400%
+	{ width: 320, height: 640, visible: ['Database'] }
 ]) {
 	test(`at ${width} px the first screen names ${visible.join(', ')}, and nothing scrolls sideways`, async ({
 		page
@@ -174,6 +185,85 @@ for (const { width, height, visible } of [
 		expect(overflow).toBe(0);
 	});
 }
+
+test('the hint in the search field can be read to its end on the narrowest phone', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 320, height: 640 });
+	await page.goto('/');
+	const field = page.getByRole('searchbox');
+	// the width of a hint cannot be measured, that of the same words typed in can
+	await field.fill((await field.getAttribute('placeholder')) ?? '');
+	expect(await field.evaluate((input) => input.scrollWidth - input.clientWidth)).toBe(0);
+});
+
+test('the large mark leaves room for the text beside it, at every width that shows it', async ({
+	page
+}) => {
+	await page.goto('/');
+	for (const width of [768, 820, 900, 1023, 1024, 1100, 1279, 1280, 1440, 1920]) {
+		await page.setViewportSize({ width, height: 900 });
+		const touching = await page.evaluate(() => {
+			const ROOM = 16;
+			const opening = document.querySelector('main > section')!;
+			const mark = opening.querySelector('svg')!;
+			const lines = [...opening.querySelectorAll('h1, p, form, ul')].flatMap((element) => {
+				const range = document.createRange();
+				range.selectNodeContents(element);
+				return [...range.getClientRects()];
+			});
+			return [...mark.querySelectorAll('path')].some((path) => {
+				const toPath = path.getScreenCTM()!.inverse();
+				return lines.some(({ right, top, bottom }) =>
+					[top, bottom].some((y) =>
+						path.isPointInFill(new DOMPoint(right + ROOM, y).matrixTransform(toPath))
+					)
+				);
+			});
+		});
+		expect(touching, `${width} px`).toBe(false);
+	}
+});
+
+const panels = (page: Page) => page.locator('main section[data-site]');
+
+test('on a wide window the panels reach both edges, and their text stays in the column', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1920, height: 1000 });
+	await page.goto('/');
+	const [first, , last] = await panels(page).evaluateAll((all) =>
+		all.map((panel) => panel.getBoundingClientRect().toJSON())
+	);
+	expect(first.left).toBe(0);
+	expect(last.right).toBe(1920);
+	const left = (name: string, level: number) =>
+		page
+			.getByRole('heading', { level, name })
+			.evaluate((heading) => heading.getBoundingClientRect().left);
+	expect(await left('Virtual Olympiad Database', 2)).toBeCloseTo(
+		await left('Olympiad problems', 1),
+		1
+	);
+});
+
+test('the panels have three colors, the same ones in the dark theme', async ({ page }) => {
+	const colors = async (colorScheme: 'light' | 'dark') => {
+		await page.emulateMedia({ colorScheme });
+		await page.goto('/');
+		return panels(page).evaluateAll((all) =>
+			all.map((panel) =>
+				[panel, panel.querySelector('div:last-child > a')!].map((element) => {
+					const { backgroundColor, color } = getComputedStyle(element);
+					return `${color} on ${backgroundColor}`;
+				})
+			)
+		);
+	};
+	const light = await colors('light');
+	expect(new Set(light.map(([panel]) => panel)).size).toBe(3);
+	expect(await colors('dark')).toEqual(light);
+});
 
 test('the theme button switches between light and dark, and the choice is kept', async ({
 	page

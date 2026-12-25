@@ -7,11 +7,9 @@
 @import './lib/look/look.css';
 
 /*
- * In the dark theme the look sets the front panel of a site, on <html>, dark; here three of them stand in one page.
- * The figure on them, which is the mark, and the band above keep the color.
+ * The look gives a page one panel, set on <html>, and makes it dark in the dark theme. Here three panels stand side
+ * by side and are told apart by their colors, so each sets its own and keeps it in both themes.
  */
-.dark [data-site] {
-	--panel: #1e1e1e;
-	--on-panel: #fff;
-	--panel-paper: #111;
+main [data-site] {
+	--panel-figure: var(--on-panel);
 }

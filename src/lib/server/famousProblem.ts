@@ -1,6 +1,6 @@
 import { renderMath } from './math';
 
-/** The problem on the front page. Subject and difficulty are those the Database shows for it. */
+/** The problem on the front page: text, subject and difficulty as the Database has them. */
 export const famousProblem = {
 	title: 'IMO 1988 Problem 6',
 	href: 'https://db.volympiad.org/problem/imo-1988-6',
@@ -8,9 +8,9 @@ export const famousProblem = {
 	difficulty: '9.3',
 	/** Safe to insert: typeset from our own source at build time. */
 	html: renderMath(
-		String.raw`Let $a$ and $b$ be positive integers such that $ab+1$ divides $a^2+b^2.$ Show that $$\frac{a^2+b^2}{ab+1}$$ is the square of an integer.`
+		String.raw`Let $a$ and $b$ be positive integers such that $ab+1$ divides $a^2+b^2.$ Show that $$\frac{a^2+b^2}{ab+1}$$ is a perfect square.`
 	),
 	/** Of the text, and of the story told beside it. */
 	credit:
-		'© International Mathematical Olympiad. Its story is told in Arthur Engel’s “Problem-Solving Strategies”.'
+		'© International Mathematical Olympiad. The story of this problem is told in Arthur Engel’s “Problem-Solving Strategies”.'
 };

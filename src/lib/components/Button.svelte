@@ -10,7 +10,7 @@
 		default: 'bg-primary text-primary-foreground hover:bg-primary/85',
 		ghost: 'hover:bg-muted'
 	};
-	const SIZES = { default: 'h-10 px-4', lg: 'h-[3.25rem] px-5 text-base sm:px-8', icon: 'h-9 w-9' };
+	const SIZES = { default: 'h-10 px-4', lg: 'h-[3.25rem] px-4 text-base sm:px-8', icon: 'h-9 w-9' };
 
 	$: look = `inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap text-sm font-medium transition-colors ${VARIANTS[variant]} ${SIZES[size]}`;
 </script>

@@ -72,7 +72,7 @@
 	--panel: #111;
 	--on-panel: #fff;
 	--panel-paper: #111;
-	--panel-figure: #fff;
+	--panel-figure: var(--on-panel);
 	/* a field on the panel is a sheet of paper */
 	--panel-field: #fff;
 	--on-panel-field: #111;
@@ -83,24 +83,21 @@
 	--panel: #f6b80c;
 	--on-panel: #111;
 	--panel-paper: #fff;
-	--panel-figure: #111;
 }
 [data-site='judge'] {
 	--site: var(--blue);
 	--panel: #12508f;
 	--on-panel: #fff;
 	--panel-paper: #111;
-	--panel-figure: #111;
 }
 [data-site='arena'] {
 	--site: var(--red);
 	--panel: #d4281c;
 	--on-panel: #fff;
 	--panel-paper: #111;
-	--panel-figure: #111;
 }
 
-/* In the dark theme a page of flat color would glare: the panel is dark on every site, and its figure has the color. */
+/* In the dark theme a panel of flat color would glare: it is dark on every site, and its figure has the color. */
 .dark[data-site] {
 	--panel: #1e1e1e;
 	--on-panel: #fff;

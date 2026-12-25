@@ -7,12 +7,12 @@
 </script>
 
 <header class="site-band sticky top-0 z-50 w-full border-b bg-background">
-	<div class="container flex h-14 items-center gap-10">
+	<div class="container flex h-14 items-center gap-4 md:gap-10">
 		<a
 			href="/"
 			class="flex shrink-0 select-none items-center gap-2.5 font-title text-[1.0625rem] font-bold leading-none"
 		>
-			<Mark of="home" class="h-8 w-8" />
+			<Mark class="h-8 w-8" />
 			{site.name}
 		</a>
 		<!-- a phone has no menu: the page itself and the footer lead to the same three -->

@@ -3,25 +3,27 @@
 	import Button from '$lib/components/Button.svelte';
 	import Mark from '$lib/components/Mark.svelte';
 	import SubjectMark from '$lib/components/SubjectMark.svelte';
-	import { librarySize, search, site, subjects, type SubjectId } from '$lib/siteConfig';
+	import { librarySize, search, subjects, type SubjectId } from '$lib/siteConfig';
 
 	const subjectList = Object.entries(subjects) as [SubjectId, (typeof subjects)[SubjectId]][];
 </script>
 
 <section class="opening container">
-	<div class="stage"><Mark of="home" class="figure" /></div>
-	<div class="relative py-5 lg:max-w-[48%] lg:py-10 xl:max-w-[52%]">
-		<h1 class="name">Virtual <br />Olympiad</h1>
+	<div class="stage"><Mark class="figure" /></div>
+	<div class="relative py-4 md:py-7 lg:max-w-[48%] lg:py-8 xl:max-w-[52%] xl:py-10">
+		<h1 class="heading">Olympiad problems, <br />all in one place</h1>
 		<p
 			class="mt-3.5 max-w-[34rem] text-pretty text-[1.0625rem] md:text-lg md:leading-relaxed lg:mt-5"
 		>
-			Search {librarySize}, solve them, or race your friends through them. It’s free.
+			On Virtual Olympiad you can search {librarySize}, solve them, and race your friends through
+			them. It’s free.
 		</p>
 		<form action={search.action} role="search" class="mt-4 flex max-w-[38rem] lg:mt-6">
 			<label for="q" class="sr-only">Search the Database for</label>
 			<div class="relative min-w-0 flex-1">
+				<!-- the narrowest phones have room for the hint in the field, but not for this beside it -->
 				<Search
-					class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
+					class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground max-[359px]:hidden"
 					aria-hidden="true"
 				/>
 				<input
@@ -30,7 +32,7 @@
 					type="search"
 					placeholder="Contest, topic or words"
 					maxlength={search.maxLength}
-					class="relative h-[3.25rem] w-full border-2 border-r-0 border-foreground bg-transparent pl-10 pr-2 placeholder:text-muted-foreground"
+					class="relative h-[3.25rem] w-full border-2 border-r-0 border-foreground bg-transparent pl-10 pr-2 placeholder:text-muted-foreground max-[359px]:pl-3 max-[359px]:pr-1"
 				/>
 			</div>
 			<Button type="submit" size="lg">Search</Button>
@@ -47,44 +49,43 @@
 </section>
 
 <style>
-	.name {
-		font: 400 clamp(3rem, 1.6rem + 6.4vw, 6.5rem) / 0.96 var(--font-display);
+	.heading {
+		font: 400 clamp(2.5rem, 0.5rem + 5vw, 5rem) / 1 var(--font-display);
 		letter-spacing: -0.02em;
 	}
 
 	/*
-	 * The mark, drawn large: the V hangs from the header. In its box of 64 the upper edge of the V lies
-	 * at 8, its tip at (23, 56) and the right end of the O at 62.
+	 * The mark, drawn large where there is room for it: the V hangs from the header. In its box of 64 the upper edge
+	 * of the V lies at 8, its tip at (23, 56) and the right end of the O at 62.
 	 */
 	.opening {
 		position: relative;
 	}
 	.stage {
+		display: none;
 		container-type: size;
 		overflow: hidden;
 		position: absolute;
 		inset: 0;
 	}
 	.stage > :global(.figure) {
-		--box: clamp(10.25rem, 33cqw, 16rem);
-		--gutter: 1rem;
+		--box: clamp(14rem, 50cqw - 10rem, 20rem);
 		position: absolute;
 		top: calc(var(--box) * -8 / 64);
-		left: calc(100cqw - var(--gutter) - var(--box) * 62 / 64);
+		left: calc(100cqw - 2rem - var(--box) * 62 / 64);
 		width: var(--box);
 		height: var(--box);
 	}
 	@media (min-width: 48rem) {
-		.stage > :global(.figure) {
-			--gutter: 2rem;
+		.stage {
+			display: block;
 		}
 	}
 	/* Beside the text it is as high as the opening, and its tip stands where two of the panels below meet. */
 	@media (min-width: 64rem) {
 		.stage > :global(.figure) {
 			--box: calc(100cqh * 64 / 48);
-			--tip: min(100cqw * 2 / 3, 100cqw - var(--gutter) - var(--box) * 39 / 64);
-			left: calc(var(--tip) - var(--box) * 23 / 64);
+			left: calc(100cqw * 2 / 3 - var(--box) * 23 / 64);
 		}
 	}
 </style>

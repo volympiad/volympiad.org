@@ -31,7 +31,7 @@
 
 <Opening />
 
-<div class="mx-auto grid max-w-[80rem] md:grid-cols-3">
+<div class="grid md:grid-cols-3 xl:grid-cols-[1fr_calc(80rem/3)_1fr]">
 	{#each products as product (product.id)}
 		<ProductPanel {product}>
 			{#if product.id === 'arena'}<OpenRooms />{/if}

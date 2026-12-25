@@ -1,10 +1,10 @@
 /** Names, addresses and numbers of the site. */
 
 /**
- * The size of the library, as a phrase for running text. This is the only place that says it: when
- * the library changes, take the numbers of the Database's front page, rounded down.
+ * The size of the library, word for word as on the front page of the Database. This is the only
+ * place that says it, and `npm run test:live` compares the two.
  */
-export const librarySize = 'over 125,000 problems from more than 500 math contests';
+export const librarySize = 'over 129,000 problems from over 560 math contests';
 
 export const site = {
 	name: 'Virtual Olympiad',

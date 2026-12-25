@@ -1,4 +1,4 @@
-/* Made from ../look.css by ../tailwind-3.mjs: change it there. It stands after the `@tailwind` lines. */
+/* Made by scripts/take-look.mjs from the look.css of the Database: change it there. */
 :root {
 	--font-sans:
 		'geist-sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
@@ -110,8 +110,9 @@
 	/* ── Front page ── */
 
 	/*
-	 * The panel in the site's color, dark in the dark theme. What stands on it is set in the usual classes: the tokens are other ones here, so
-	 * `text-link`, buttons and the focus ring fit. A field on it is a sheet of paper: `panel-field`.
+	 * The panel in the site's color, dark in the dark theme. What stands on it is set in the usual classes: the tokens
+	 * are other ones here, so `text-link`, buttons and the focus ring fit. A field on it is a sheet of paper:
+	 * `panel-field`.
 	 */
 	.front-panel {
 		--background: var(--panel);
