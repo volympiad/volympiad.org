@@ -1,0 +1,64 @@
+/*
+ * The one scroll bar of Virtual Olympiad, the same file on every site: scrollbars.ts draws it over the content, so
+ * that a page with one is as wide as a page without.
+ *
+ * The browser's bar is put away from the first moment, not when the script starts: nothing moves then. It stays, and
+ * scrollbars.ts draws none, without scripts, on touch screens and with forced colors.
+ */
+@media (scripting: enabled) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+	* {
+		scrollbar-width: none;
+	}
+}
+
+/* The strip along the edge. The pointer goes through it, so that the wheel turns what lies below. */
+.vo-scrollbar {
+	position: fixed;
+	contain: strict;
+	pointer-events: none;
+
+	& > div {
+		position: absolute;
+		border-radius: 1rem;
+		background: var(--input);
+		/* on a ground of color, or over a line of text, the rim sets it off */
+		box-shadow: 0 0 0 1px var(--background);
+		will-change: transform;
+	}
+	&[data-axis='y'] > div {
+		right: 3px;
+		width: 6px;
+		transition:
+			right 0.12s,
+			width 0.12s,
+			background-color 0.12s;
+	}
+	&[data-axis='x'] > div {
+		bottom: 3px;
+		height: 6px;
+		transition:
+			bottom 0.12s,
+			height 0.12s,
+			background-color 0.12s;
+	}
+	&[data-near] > div {
+		background: var(--muted-foreground);
+	}
+	&[data-near][data-axis='y'] > div {
+		right: 2px;
+		width: 10px;
+	}
+	&[data-near][data-axis='x'] > div {
+		bottom: 2px;
+		height: 10px;
+	}
+	@media print {
+		display: none;
+	}
+}
+
+/* What lies below the bar cannot be pressed there. */
+[data-under-scrollbar],
+[data-under-scrollbar] * {
+	cursor: default !important;
+}

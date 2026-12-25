@@ -17,7 +17,7 @@ npm run test:live                 # before a push, see Deployment
 
 `npm run format` fixes the formatting. The tests use port 4173, which must be free. Only `test:live` reaches the live sites.
 They run with scroll bars that take room, which Playwright hides otherwise: `tests/frame.test.ts` proves that a page is as
-wide with one as without.
+wide with one as without, and `tests/scrollbars.test.ts` tries the site's own scroll bar.
 
 ## Where things are
 
@@ -30,6 +30,7 @@ wide with one as without.
 | `src/lib/server/famousProblem.ts` | The famous problem in LaTeX, typeset at build time, with its credit; the text is the Database's                       |
 | `src/lib/openRooms.ts`            | How many rooms are open in the Arena                                                                                  |
 | `src/lib/look/`                   | Fonts, colors and shared classes, see below                                                                           |
+| `src/lib/scrollbar/`              | The scroll bar, drawn over the page where it takes no room; the same on all four sites                                |
 | `src/routes/team/+server.ts`      | Sends the former team page to the home page                                                                           |
 | `static/`                         | Icons, `link-preview.png` (1200 x 630), and the fonts Geist, Libre Caslon and New Computer Modern with their licenses |
 
@@ -37,7 +38,8 @@ wide with one as without.
 words of the Database's front page. `npm run test:live` fails when the two differ.
 
 **The look** is the same on all four sites and is changed in the Database first. `npm run look` then takes it from
-`../database`: `fonts.css` and `tokens.css` as they are, and `look.css` rewritten for Tailwind 3 by `scripts/take-look.mjs`.
+`../database`: `fonts.css`, `tokens.css` and the scroll bar with its checks as they are, and `look.css` rewritten for
+Tailwind 3 by `scripts/take-look.mjs`.
 `tailwind.theme.js`, which gives Tailwind the names of the colors and fonts, is written by hand, and so are the three figures,
 which are those of the front pages of the Database, Judge and the Arena. One thing differs here: the panels keep their colors in
 the dark theme (`src/app.css`), because three of them stand side by side.

@@ -5,6 +5,7 @@
 @import './lib/look/fonts.css';
 @import './lib/look/tokens.css';
 @import './lib/look/look.css';
+@import './lib/scrollbar/scrollbar.css';
 
 /*
  * The look gives a page one panel, set on <html>, and makes it dark in the dark theme. Here three panels stand side

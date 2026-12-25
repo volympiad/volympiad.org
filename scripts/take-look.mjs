@@ -1,7 +1,7 @@
 /**
  * Takes the look the four sites share from the Database, whose repository is expected beside this one:
- * fonts.css and tokens.css as they are, and look.css rewritten for Tailwind 3, which has no `@theme` and
- * no `@utility`.
+ * fonts.css, tokens.css and the scroll bar with its checks as they are, and look.css rewritten for Tailwind 3,
+ * which has no `@theme` and no `@utility`.
  *
  *   npm run look
  */
@@ -10,7 +10,18 @@ import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 const from = (name) => new URL(`../../database/src/lib/look/${name}`, import.meta.url);
 const to = (name) => new URL(`../src/lib/look/${name}`, import.meta.url);
 
-for (const name of ['fonts.css', 'tokens.css']) copyFileSync(from(name), to(name));
+for (const name of [
+	'fonts.css',
+	'tokens.css',
+	'../scrollbar/bar.ts',
+	'../scrollbar/geometry.ts',
+	'../scrollbar/scrollbar.css',
+	'../scrollbar/scrollbars.ts',
+	'../scrollbar/scroller.ts',
+	'../../../tests/scrollbar-checks.ts'
+]) {
+	copyFileSync(from(name), to(name));
+}
 
 const source = readFileSync(from('look.css'), 'utf8');
 const BASE = '@layer base {';

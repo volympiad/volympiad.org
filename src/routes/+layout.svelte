@@ -1,8 +1,12 @@
 <script lang="ts">
 	import 'katex/dist/katex.min.css';
 	import '../app.css';
+	import { onMount } from 'svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
+	import { drawScrollbars } from '$lib/scrollbar/scrollbars.ts';
+
+	onMount(drawScrollbars);
 </script>
 
 <a

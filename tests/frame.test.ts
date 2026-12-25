@@ -19,7 +19,7 @@ const scrolls = (page: Page) =>
 		() => document.documentElement.scrollHeight > document.documentElement.clientHeight
 	);
 
-for (const width of [820, 1440]) {
+for (const width of [820, 1366, 1920]) {
 	// was: a page without a scroll bar was wider, and everything moved on the way to it
 	test(`at ${width} px the long page and the short one have the same edges`, async ({ page }) => {
 		await page.setViewportSize({ width, height: 900 });
