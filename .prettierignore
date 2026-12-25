@@ -1,4 +1,3 @@
-# Ignore files for PNPM, NPM and YARN
-pnpm-lock.yaml
+# Generated, or copied as they are
 package-lock.json
-yarn.lock
+static/

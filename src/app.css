@@ -1,85 +1,154 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
- 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
- 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
- 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
- 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
- 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
- 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
- 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
- 
-    --destructive: 0 72.2% 50.6%;
-    --destructive-foreground: 210 40% 98%;
- 
-    --ring: 222.2 84% 4.9%;
- 
-    --radius: 0.5rem;
-  }
- 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
- 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
- 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
- 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
- 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
- 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
- 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
- 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
- 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
- 
-    --ring: hsl(212.7,26.8%,83.9);
-  }
-}
- 
-@layer base {
 
-  @font-face {
-		font-family: "geist-sans";
-		src: url("/fonts/Geist/geist.woff2") format("woff2");
-		font-display: swap;
+@font-face {
+	font-family: 'geist-sans';
+	src: url('/fonts/Geist/GeistVF.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Book-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+20-7E, U+A0-17F, U+218-21B, U+300-328, U+2010-2015, U+2018-2044, U+20AC, U+2122,
+		U+2212;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Book-ext.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+180-217, U+21C-24F, U+370-45F, U+490-491, U+1E00-1EFF, U+2116;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-BookItalic-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+20-7E, U+A0-17F, U+218-21B, U+300-328, U+2010-2015, U+2018-2044, U+20AC, U+2122,
+		U+2212;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-BookItalic-ext.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+180-217, U+21C-24F, U+370-45F, U+490-491, U+1E00-1EFF, U+2116;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Bold-latin.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+20-7E, U+A0-17F, U+218-21B, U+300-328, U+2010-2015, U+2018-2044, U+20AC, U+2122,
+		U+2212;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Bold-ext.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+180-217, U+21C-24F, U+370-45F, U+490-491, U+1E00-1EFF, U+2116;
+}
+
+/*
+ * Ink on paper, the same tokens as the Database, as channels so that Tailwind can add opacity.
+ * Color is kept for what it means: a subject, right or wrong.
+ */
+:root {
+	--background: 255 255 255;
+	--foreground: 17 17 17;
+	--muted: 244 244 244;
+	--muted-foreground: 90 90 90;
+	--popover: 255 255 255;
+	--popover-foreground: 17 17 17;
+	--card: 255 255 255;
+	--card-foreground: 17 17 17;
+	--border: 220 220 220;
+	--input: 184 184 184;
+	--primary: 17 17 17;
+	--primary-foreground: 255 255 255;
+	--secondary: 244 244 244;
+	--secondary-foreground: 17 17 17;
+	--accent: 244 244 244;
+	--accent-foreground: 17 17 17;
+	--destructive: 179 38 30;
+	--destructive-foreground: 255 255 255;
+	--correct: 30 104 66;
+	--ring: 17 17 17;
+	--radius: 0.25rem;
+}
+
+.dark {
+	--background: 21 21 21;
+	--foreground: 236 236 236;
+	--muted: 34 34 34;
+	--muted-foreground: 166 166 166;
+	--popover: 27 27 27;
+	--popover-foreground: 236 236 236;
+	--card: 21 21 21;
+	--card-foreground: 236 236 236;
+	--border: 52 52 52;
+	--input: 92 92 92;
+	--primary: 236 236 236;
+	--primary-foreground: 21 21 21;
+	--secondary: 34 34 34;
+	--secondary-foreground: 236 236 236;
+	--accent: 34 34 34;
+	--accent-foreground: 236 236 236;
+	--destructive: 255 138 128;
+	--destructive-foreground: 21 21 21;
+	--correct: 124 200 155;
+	--ring: 236 236 236;
+}
+
+@layer base {
+	* {
+		@apply border-border;
 	}
-  
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+
+	body {
+		@apply bg-background text-foreground;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@layer components {
+	/* A link in running text: underlined, because color alone does not tell it from the text. */
+	.text-link {
+		@apply text-foreground underline decoration-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground;
+	}
+}
+
+/* The text of a problem, in the letters of its formulas. */
+.problem-text {
+	@apply font-serif;
+	font-size: 1.1875rem;
+	line-height: 1.55;
+}
+
+.problem-text .katex {
+	font-size: 1em;
+}
+
+.problem-text .katex-display {
+	margin-block: 0.75rem;
 }
