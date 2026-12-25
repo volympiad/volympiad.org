@@ -180,21 +180,22 @@ for (const { width, height, visible } of [
 			).toBeInViewport({ ratio: 1 });
 		}
 		const overflow = await page.evaluate(
-			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+			() => document.documentElement.scrollWidth - document.documentElement.offsetWidth
 		);
 		expect(overflow).toBe(0);
 	});
 }
 
-test('the hint in the search field can be read to its end on the narrowest phone', async ({
-	page
-}) => {
-	await page.setViewportSize({ width: 320, height: 640 });
-	await page.goto('/');
-	const field = page.getByRole('searchbox');
-	// the width of a hint cannot be measured, that of the same words typed in can
-	await field.fill((await field.getAttribute('placeholder')) ?? '');
-	expect(await field.evaluate((input) => input.scrollWidth - input.clientWidth)).toBe(0);
+test.describe('on the narrowest phone', () => {
+	test.use({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+
+	test('the hint in the search field can be read to its end', async ({ page }) => {
+		await page.goto('/');
+		const field = page.getByRole('searchbox');
+		// the width of a hint cannot be measured, that of the same words typed in can
+		await field.fill((await field.getAttribute('placeholder')) ?? '');
+		expect(await field.evaluate((input) => input.scrollWidth - input.clientWidth)).toBe(0);
+	});
 });
 
 test('the large mark leaves room for the text beside it, at every width that shows it', async ({
@@ -236,7 +237,7 @@ test('on a wide window the panels reach both edges, and their text stays in the 
 		all.map((panel) => panel.getBoundingClientRect().toJSON())
 	);
 	expect(first.left).toBe(0);
-	expect(last.right).toBe(1920);
+	expect(last.right).toBe(await page.evaluate(() => document.documentElement.clientWidth));
 	const left = (name: string, level: number) =>
 		page
 			.getByRole('heading', { level, name })

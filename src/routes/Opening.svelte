@@ -69,7 +69,7 @@
 		inset: 0;
 	}
 	.stage > :global(.figure) {
-		--box: clamp(14rem, 50cqw - 10rem, 20rem);
+		--box: min(50cqw - 10.5rem, 20rem);
 		position: absolute;
 		top: calc(var(--box) * -8 / 64);
 		left: calc(100cqw - 2rem - var(--box) * 62 / 64);

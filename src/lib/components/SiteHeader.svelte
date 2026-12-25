@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { links, products, site } from '$lib/siteConfig';
-	import Button from './Button.svelte';
-	import GithubIcon from './GithubIcon.svelte';
+	import { products, site } from '$lib/siteConfig';
 	import Mark from './Mark.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 </script>
@@ -22,10 +20,6 @@
 			{/each}
 		</nav>
 		<div class="-mr-2.5 ml-auto flex items-center">
-			<Button href={links.github} variant="ghost" size="icon">
-				<GithubIcon class="h-4 w-4" />
-				<span class="sr-only">Source code on GitHub</span>
-			</Button>
 			<div class="needs-script contents"><ThemeToggle /></div>
 		</div>
 	</div>

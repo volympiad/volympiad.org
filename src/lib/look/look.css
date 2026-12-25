@@ -13,6 +13,12 @@
 	}
 	html {
 		@apply font-sans;
+		/* The place of the scroll bar is kept free on a short page and behind a dialog: no page is wider than another. */
+		scrollbar-gutter: stable;
+	}
+	/* There it is darkened like the page: the sheet behind a dialog, black at 40%, does not reach it. */
+	html:has([data-slot$='-overlay']) {
+		background: color-mix(in srgb, var(--background) 60%, #000);
 	}
 	body {
 		@apply bg-background text-foreground;

@@ -8,7 +8,7 @@
 
 	const VARIANTS = {
 		default: 'bg-primary text-primary-foreground hover:bg-primary/85',
-		ghost: 'hover:bg-muted'
+		ghost: 'text-muted-foreground hover:text-foreground'
 	};
 	const SIZES = { default: 'h-10 px-4', lg: 'h-[3.25rem] px-4 text-base sm:px-8', icon: 'h-9 w-9' };
 

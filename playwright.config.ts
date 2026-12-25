@@ -7,8 +7,12 @@ export default defineConfig({
 	workers: 1,
 	use: {
 		baseURL: `http://localhost:${port}`,
-		// no test reaches the live sites, not even through the page's own requests
-		launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'] }
+		launchOptions: {
+			// no test reaches the live sites, not even through the page's own requests
+			args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'],
+			// scroll bars that take room, as on Windows and on a Mac with a mouse
+			ignoreDefaultArgs: ['--hide-scrollbars']
+		}
 	},
 	webServer: {
 		command: `npm run build && npm run preview -- --port ${port} --strictPort`,

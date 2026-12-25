@@ -16,6 +16,8 @@ npm run test:live                 # before a push, see Deployment
 ```
 
 `npm run format` fixes the formatting. The tests use port 4173, which must be free. Only `test:live` reaches the live sites.
+They run with scroll bars that take room, which Playwright hides otherwise: `tests/frame.test.ts` proves that a page is as
+wide with one as without.
 
 ## Where things are
 
