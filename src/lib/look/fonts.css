@@ -1,0 +1,181 @@
+/*
+ * The faces of Virtual Olympiad, all served from /fonts. The same file on every site.
+ *   Geist                 what one operates and body copy
+ *   Libre Caslon          the name, page titles and headings
+ *   New Computer Modern   the text of problems, in the letters of their formulas
+ */
+@font-face {
+	font-family: 'geist-sans';
+	src: url('/fonts/Geist/GeistVF.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Libre Caslon Text';
+	src: url('/fonts/Caslon/LibreCaslonText-Regular-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range:
+		U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+2010-2015, U+2018-201E,
+		U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'Libre Caslon Text';
+	src: url('/fonts/Caslon/LibreCaslonText-Regular-ext.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+100-130, U+132-151, U+154-24F, U+1E00-1EFF;
+}
+@font-face {
+	font-family: 'Libre Caslon Text';
+	src: url('/fonts/Caslon/LibreCaslonText-Italic-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range:
+		U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+2010-2015, U+2018-201E,
+		U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'Libre Caslon Text';
+	src: url('/fonts/Caslon/LibreCaslonText-Italic-ext.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+100-130, U+132-151, U+154-24F, U+1E00-1EFF;
+}
+@font-face {
+	font-family: 'Libre Caslon Text';
+	src: url('/fonts/Caslon/LibreCaslonText-Bold-latin.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range:
+		U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+2010-2015, U+2018-201E,
+		U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'Libre Caslon Text';
+	src: url('/fonts/Caslon/LibreCaslonText-Bold-ext.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+100-130, U+132-151, U+154-24F, U+1E00-1EFF;
+}
+@font-face {
+	font-family: 'Libre Caslon Display';
+	src: url('/fonts/Caslon/LibreCaslonDisplay-Regular-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range:
+		U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+2010-2015, U+2018-201E,
+		U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'Libre Caslon Display';
+	src: url('/fonts/Caslon/LibreCaslonDisplay-Regular-ext.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+100-130, U+132-151, U+154-24F, U+1E00-1EFF;
+}
+
+/*
+ * What stands in until Caslon arrives, and for letters it lacks. A line of it is as wide and as high as a line of
+ * Caslon, so nothing moves: widths measured on the names of contests, heights from the metrics of the fonts.
+ */
+@font-face {
+	font-family: 'Caslon Text Fallback';
+	src: local('Georgia');
+	font-weight: 400;
+	font-style: normal;
+	size-adjust: 107.4%;
+	ascent-override: 90.3%;
+	descent-override: 24.2%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Caslon Text Fallback';
+	src: local('Georgia Italic');
+	font-weight: 400;
+	font-style: italic;
+	size-adjust: 103.5%;
+	ascent-override: 93.7%;
+	descent-override: 25.1%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Caslon Text Fallback';
+	src: local('Georgia Bold');
+	font-weight: 700;
+	font-style: normal;
+	size-adjust: 99.7%;
+	ascent-override: 97.3%;
+	descent-override: 26.1%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Caslon Display Fallback';
+	src: local('Times New Roman');
+	font-weight: 400;
+	font-style: normal;
+	size-adjust: 92.5%;
+	ascent-override: 104.9%;
+	descent-override: 28.8%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Book-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range:
+		U+20-7E, U+A0-17F, U+218-21B, U+300-328, U+2010-2015, U+2018-2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Book-ext.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+180-217, U+21C-24F, U+370-45F, U+490-491, U+1E00-1EFF, U+2116;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-BookItalic-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range:
+		U+20-7E, U+A0-17F, U+218-21B, U+300-328, U+2010-2015, U+2018-2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-BookItalic-ext.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+180-217, U+21C-24F, U+370-45F, U+490-491, U+1E00-1EFF, U+2116;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Bold-latin.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range:
+		U+20-7E, U+A0-17F, U+218-21B, U+300-328, U+2010-2015, U+2018-2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'New CM';
+	src: url('/fonts/NewCM/NewCM10-Bold-ext.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+180-217, U+21C-24F, U+370-45F, U+490-491, U+1E00-1EFF, U+2116;
+}

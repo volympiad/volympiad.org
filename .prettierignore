@@ -1,3 +1,5 @@
 # Generated, or copied as they are
 package-lock.json
 static/
+src/lib/look/
+tailwind.theme.js

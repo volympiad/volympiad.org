@@ -1,0 +1,112 @@
+/*
+ * The colors of Virtual Olympiad. The same file on every site; `node contrast.mjs` proves its pairs.
+ *
+ * Ink on paper, and three flat colors for what they mean: a subject, a site, right and wrong. Red, blue and yellow
+ * are lighter in the dark theme until text in them can be read; yellow is never the color of text on white.
+ */
+:root {
+	--background: #fff;
+	--foreground: #111;
+	--muted: #f4f4f4;
+	--muted-foreground: #5a5a5a;
+	--popover: #fff;
+	--popover-foreground: #111;
+	--border: #dcdcdc;
+	--input: #8a8a8a;
+	--primary: #111;
+	--primary-foreground: #fff;
+	--secondary: #f4f4f4;
+	--secondary-foreground: #111;
+	--accent: #f4f4f4;
+	--accent-foreground: #111;
+	--success: #1b6e3c;
+	--warning: #8a5200;
+	--destructive: #b3261e;
+	--ring: #111;
+
+	--red: #d4281c;
+	--blue: #12508f;
+	--yellow: #f6b80c;
+	/* the line around a yellow shape, which white paper alone does not set off */
+	--yellow-edge: #a87a00;
+
+	/* corners are square; the scale of Tailwind follows */
+	--radius: 0;
+	/* the band and the bar below it: what sticks to the top of the window starts here */
+	--header-height: 3.75rem;
+}
+
+.dark {
+	--background: #151515;
+	--foreground: #ececec;
+	--muted: #222;
+	--muted-foreground: #a6a6a6;
+	--popover: #1b1b1b;
+	--popover-foreground: #ececec;
+	--border: #343434;
+	--input: #757575;
+	--primary: #ececec;
+	--primary-foreground: #151515;
+	--secondary: #222;
+	--secondary-foreground: #ececec;
+	--accent: #222;
+	--accent-foreground: #ececec;
+	--success: #7fcb9b;
+	--warning: #e2b25c;
+	--destructive: #ff8a80;
+	--ring: #ececec;
+
+	--red: #ec4a3a;
+	--blue: #4a93e0;
+	--yellow-edge: var(--yellow);
+}
+
+/*
+ * The color of a site, set by `data-site` on <html>: `--site` for the band and the line under the current menu
+ * item, `--panel` for the panel of a front page, `--on-panel` for what stands on it, `--panel-paper` for the
+ * letters of a button there, `--panel-figure` for the main color of a figure.
+ */
+:root,
+[data-site='home'] {
+	--site: var(--foreground);
+	--panel: #111;
+	--on-panel: #fff;
+	--panel-paper: #111;
+	--panel-figure: #fff;
+	/* a field on the panel is a sheet of paper */
+	--panel-field: #fff;
+	--on-panel-field: #111;
+	--panel-field-muted: #5a5a5a;
+}
+[data-site='database'] {
+	--site: var(--yellow);
+	--panel: #f6b80c;
+	--on-panel: #111;
+	--panel-paper: #fff;
+	--panel-figure: #111;
+}
+[data-site='judge'] {
+	--site: var(--blue);
+	--panel: #12508f;
+	--on-panel: #fff;
+	--panel-paper: #111;
+	--panel-figure: #111;
+}
+[data-site='arena'] {
+	--site: var(--red);
+	--panel: #d4281c;
+	--on-panel: #fff;
+	--panel-paper: #111;
+	--panel-figure: #111;
+}
+
+/* In the dark theme a page of flat color would glare: the panel is dark on every site, and its figure has the color. */
+.dark[data-site] {
+	--panel: #1e1e1e;
+	--on-panel: #fff;
+	--panel-paper: #111;
+	--panel-figure: var(--site);
+	--panel-field: #151515;
+	--on-panel-field: #ececec;
+	--panel-field-muted: #a6a6a6;
+}

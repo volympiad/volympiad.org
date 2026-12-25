@@ -1,80 +1,95 @@
-/** Names, links and numbers of the site. */
+/** Names, addresses and numbers of the site. */
+
+/**
+ * The size of the library, as a phrase for running text. This is the only place that says it: when
+ * the library changes, take the numbers of the Database's front page, rounded down.
+ */
+export const librarySize = 'over 125,000 problems from more than 500 math contests';
 
 export const site = {
 	name: 'Virtual Olympiad',
 	url: 'https://volympiad.org',
 	title: 'Virtual Olympiad: olympiad problems, practice and live contests',
-	description:
-		'A free place to practice olympiad mathematics: a huge library of real contest problems, answers checked as you go, and live contests to play with friends.'
+	description: `Search ${librarySize}, solve them and play live contests with friends. Free, no ads.`
 } as const;
+
+const DATABASE = 'https://db.volympiad.org';
+const JUDGE = 'https://judge.volympiad.org';
+const ARENA = 'https://arena.volympiad.org';
 
 export const links = {
+	author: 'https://charlesran.com',
 	github: 'https://github.com/virtual-olympiad',
-	author: 'https://charlesran.com'
+	contribute: `${DATABASE}/contribute`,
+	rights: `${DATABASE}/rights`,
+	/** The public rooms of the Arena, as JSON. */
+	lobby: `${ARENA}/lobby`
 } as const;
 
-/**
- * Size of the library, rounded down. Source: the home page of the Database, which counts its own
- * problems and competitions (138,216 and 560 on 24 December 2026) and names the year of the oldest.
- */
-export const library = {
-	problems: '130,000',
-	contests: '500',
-	oldestYear: '1894'
-} as const;
+/** The search of the Database: a GET form with one field, as on its own front page. */
+export const search = { action: `${DATABASE}/search`, field: 'q', maxLength: 200 } as const;
+
+export type SubjectId = 'algebra' | 'geometry' | 'combinatorics' | 'number-theory';
+
+export const subjects: Record<SubjectId, { name: string; href: string }> = {
+	algebra: { name: 'Algebra', href: `${search.action}?topic=algebra` },
+	geometry: { name: 'Geometry', href: `${search.action}?topic=geometry` },
+	combinatorics: { name: 'Combinatorics', href: `${search.action}?topic=combinatorics` },
+	'number-theory': { name: 'Number theory', href: `${search.action}?topic=number-theory` }
+};
 
 export type ProductId = 'database' | 'judge' | 'arena';
 
+/** One of the three sites that this page leads to. */
 export interface Product {
 	id: ProductId;
 	name: string;
-	fullName: string;
 	href: string;
 	/** What one does there, for a visitor who is choosing. */
 	summary: string;
+	/** Ways straight to something, below the summary. */
+	shortcuts: { title: string; href: string }[];
+	/** The words on the button that opens the site. */
+	open: string;
 }
 
-export const products: Record<ProductId, Product> = {
-	database: {
+/** In the order of the menu, the page and the footer. */
+export const products: Product[] = [
+	{
 		id: 'database',
 		name: 'Database',
-		fullName: 'Virtual Olympiad Database',
-		href: 'https://db.volympiad.org',
-		summary: 'Search a huge library of contest problems, or read a whole paper the way it was set.'
+		href: DATABASE,
+		summary: 'Look up any problem, or read a whole contest from the first question to the last.',
+		shortcuts: [
+			{ title: 'Browse contests', href: `${DATABASE}/competitions` },
+			{ title: 'The first IMO, 1959', href: `${DATABASE}/contest/imo-1959` },
+			{ title: 'Search with filters', href: search.action }
+		],
+		open: 'Open the Database'
 	},
-	judge: {
+	{
 		id: 'judge',
 		name: 'Judge',
-		fullName: 'Virtual Olympiad Judge',
-		href: 'https://judge.volympiad.org',
+		href: JUDGE,
 		summary:
-			'Solve problems, have your answers checked at once and take past contests against the clock.'
+			'Solve problems, take past contests against the clock and keep track of your progress.',
+		shortcuts: [
+			{ title: 'Practice problems', href: `${JUDGE}/problems` },
+			{ title: 'Take a mock contest', href: `${JUDGE}/mocks` },
+			{ title: 'Problem lists', href: `${JUDGE}/lists` }
+		],
+		open: 'Open Judge'
 	},
-	arena: {
+	{
 		id: 'arena',
 		name: 'Arena',
-		fullName: 'Virtual Olympiad Arena',
-		href: 'https://arena.volympiad.org',
-		summary: 'Play live contests against your friends, or with them as a team.'
+		href: ARENA,
+		summary: 'Race your friends through the same problems in live contests, alone or in teams.',
+		shortcuts: [
+			{ title: 'Open rooms', href: `${ARENA}/#rooms` },
+			{ title: 'Start a room', href: `${ARENA}/#start` },
+			{ title: 'How to play', href: `${ARENA}/modes` }
+		],
+		open: 'Enter the Arena'
 	}
-};
-
-/** The products in the order of the menu, the page and the footer. */
-export const productList = [products.database, products.judge, products.arena];
-
-/** The modes the Arena offers, with their titles and rules as in `rudis/src/protocol/catalog.ts`. */
-export const arenaModes = [
-	{ title: 'Standard', rule: 'Everyone takes the same paper against the clock.' },
-	{ title: 'Team round', rule: 'Each team works on one shared answer sheet.' },
-	{
-		title: 'Guts',
-		rule: 'Teams hand in one set of problems after another and see the scores live.'
-	},
-	{ title: 'Countdown', rule: 'One question at a time. The first correct answer takes the point.' },
-	{ title: 'Relay', rule: 'Teammates solve one after another, each passing on to the next.' },
-	{ title: 'Lockout bingo', rule: 'The first correct answer claims a square of the board.' },
-	{
-		title: 'Elimination',
-		rule: 'One problem a round. A wrong answer puts you out, and so can a slow one.'
-	}
-] as const;
+];

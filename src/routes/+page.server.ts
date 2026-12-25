@@ -1,3 +1,3 @@
-import { problems } from '$lib/server/problems';
+import { famousProblem } from '$lib/server/famousProblem';
 
-export const load = () => ({ problems });
+export const load = () => ({ famousProblem });

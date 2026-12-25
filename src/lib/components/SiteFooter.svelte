@@ -1,29 +1,28 @@
 <script lang="ts">
-	import { links, productList, site } from '$lib/siteConfig';
+	import { links, products, site } from '$lib/siteConfig';
 
-	const link = 'transition-colors hover:text-foreground';
+	const link = 'underline-offset-4 hover:text-foreground hover:underline';
 </script>
 
-<footer class="mt-16 border-t text-sm text-muted-foreground">
+<footer class="mt-20 border-t text-sm text-muted-foreground">
 	<div
-		class="mx-auto flex max-w-screen-xl flex-col gap-x-8 gap-y-4 px-4 py-8 sm:flex-row sm:flex-wrap sm:justify-between md:px-8"
+		class="container flex flex-col gap-x-8 gap-y-4 py-8 sm:flex-row sm:flex-wrap sm:justify-between"
 	>
 		<p>
 			Built by
-			<a href={links.author} class="font-medium text-foreground underline-offset-4 hover:underline"
-				>Charles Ran</a
-			>
+			<a href={links.author} class="font-medium text-foreground underline-offset-4 hover:underline">
+				Charles Ran
+			</a>
 			<span aria-hidden="true" class="mx-1.5">·</span>
 			<a href={links.github} class={link}>Source code</a>
 		</p>
 		<nav aria-label="Virtual Olympiad">
 			<ul class="flex flex-wrap gap-x-5 gap-y-2">
-				<li>
-					<span aria-current="true" class="font-medium text-foreground">{site.name}</span>
-				</li>
-				{#each productList as product (product.id)}
-					<li><a href={product.href} class={link}>{product.name}</a></li>
+				<li><span aria-current="true" class="font-medium text-foreground">{site.name}</span></li>
+				{#each products as { id, name, href } (id)}
+					<li><a {href} class={link}>{name}</a></li>
 				{/each}
+				<li><a href={links.rights} class={link}>Rights</a></li>
 			</ul>
 		</nav>
 	</div>

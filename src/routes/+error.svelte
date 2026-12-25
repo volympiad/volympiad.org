@@ -1,21 +1,24 @@
 <script lang="ts">
 	import { page } from '$app/stores';
-	import { Button } from '$lib/components/ui/button';
+	import Button from '$lib/components/Button.svelte';
 	import { site } from '$lib/siteConfig';
 
-	$: heading = $page.status === 404 ? 'This page does not exist' : 'Something went wrong';
+	$: missing = $page.status === 404;
+	$: title = missing ? 'Page not found' : 'Something went wrong';
 </script>
 
 <svelte:head>
-	<title>{heading} · {site.name}</title>
+	<title>{title} ⸱ {site.name}</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="mx-auto max-w-3xl px-4 py-10 md:py-14">
-	<h1 class="font-serif text-3xl font-bold">{heading}</h1>
-	<p class="mt-4 text-muted-foreground">
-		{$page.status === 404
-			? 'The address may be mistyped, or the page has moved.'
-			: 'Please try again in a moment.'}
+<div class="container py-16 md:py-24">
+	<p class="text-muted-foreground">Error {$page.status}</p>
+	<h1 class="title-page mt-2">{title}</h1>
+	<p class="mb-8 mt-3 max-w-[60ch] text-pretty text-muted-foreground">
+		{missing
+			? 'There is no page at this address. It may have moved, or the link may have a typo.'
+			: 'This page could not be loaded. Please try again in a moment.'}
 	</p>
-	<Button href="/" class="mt-7">Go to the home page</Button>
+	<Button href="/">Go to the home page</Button>
 </div>
