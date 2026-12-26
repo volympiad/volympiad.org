@@ -252,7 +252,10 @@ export async function proveNothingJumps(page: Page, path: string): Promise<void>
 	await page.unroute('**/*.js');
 }
 
-/** Where this bar is not drawn - without scripts, with forced colors - the browser's own is there. */
+/**
+ * Where this bar is not drawn - without scripts, with forced colors - the browser's own is there, as on a page
+ * without styles. Whether that one takes room is for the system to say: on a Mac without a mouse it does not.
+ */
 export async function proveNativeBarStays(page: Page, path: string): Promise<void> {
 	const { width, height } = page.viewportSize()!;
 	for (const options of [{ javaScriptEnabled: false }, { forcedColors: 'active' as const }]) {
@@ -260,12 +263,16 @@ export async function proveNativeBarStays(page: Page, path: string): Promise<voi
 			.context()
 			.browser()!
 			.newContext({ viewport: { width, height }, ...options });
+		const bare = await context.newPage();
+		await bare.setContent('<div style="height: 200vh"></div>');
+		const { clientWidth } = await placeOf(bare);
 		const other = await context.newPage();
 		await other.goto(new URL(path, page.url()).href);
 		await other.mouse.move(width / 2, height - 5);
 		await other.mouse.wheel(0, 100);
 		await expect.poll(() => scrollTopOf(other)).toBeGreaterThan(0);
-		expect((await placeOf(other)).clientWidth).toBeLessThan(width);
+		expect((await placeOf(other)).clientWidth).toBe(clientWidth);
+		await expect(other.locator('html')).toHaveCSS('scrollbar-width', 'auto');
 		await expect(other.locator('.vo-scrollbar')).toHaveCount(0);
 		await context.close();
 	}
