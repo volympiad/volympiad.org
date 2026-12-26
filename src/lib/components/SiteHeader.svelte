@@ -10,7 +10,7 @@
 			href="/"
 			class="flex shrink-0 items-center gap-2.5 font-title text-[1.0625rem] leading-none font-bold select-none"
 		>
-			<Mark class="h-8 w-8" />
+			<Mark of="home" class="size-8" />
 			{site.name}
 		</a>
 		<!-- a phone has no menu: the page itself and the footer lead to the same three -->

@@ -14,7 +14,8 @@ npx playwright install chromium   # once, for the tests
 npm run dev                       # http://localhost:5173
 npm run build                     # the page as it is published, in .svelte-kit/cloudflare
 npm run preview                   # the built page on http://localhost:4173, with the answers of Cloudflare Pages
-npm run verify                    # types, formatting, production build, browser tests
+npm run look                      # take the look of the four sites from ../database, see below
+npm run verify                    # copies of the look, types, formatting, production build, browser tests
 npm run test:live                 # before a push, see Deployment
 ```
 
@@ -43,7 +44,8 @@ wide with one as without, and `tests/scrollbars.test.ts` tries the site's own sc
 words of the Database's front page. `npm run test:live` fails when the two differ.
 
 **The look** is the same on all four sites and is changed in the Database first. `npm run look` then takes it from
-`../database`: the files in `src/lib/look/`, the scroll bar and its checks, all unchanged. The components are this site's own;
+`../database`: the files in `src/lib/look/`, the scroll bar and its checks, `Mark` and `SubjectMark`, all unchanged;
+`scripts/take-look.ts` has the list, and `npm run verify` fails when a copy differs. The other components are this site's own;
 the three figures are those of the front pages of the Database, Judge and the Arena. Two things differ here, both in
 `src/routes/layout.css`: the panels keep their colors in the dark theme, because three of them stand side by side, and what
 changes under the pointer also changes under a finger.

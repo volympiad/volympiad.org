@@ -74,8 +74,9 @@ export function drawScrollbars(): () => void {
 		const box = target instanceof Document ? target.scrollingElement : target;
 		if (!(box instanceof Element)) return;
 		for (const bar of bars) {
-			// it went along with the box around it, and its bar is not where it was
-			if (bar.box !== box && box.contains(bar.box)) bar.remove();
+			// A box that went along with the one around it has left its bar behind. It did not when the browser scrolled only
+			// to keep things where they are, because a picture above them has grown.
+			if (bar.box !== box && box.contains(bar.box) && !bar.isInPlace) bar.remove();
 		}
 		for (const axis of AXES) {
 			if (barOf(box, axis) || scrolls(box, axis)) show(box, axis);

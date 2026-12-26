@@ -7,7 +7,8 @@ import {
 	scrollTo,
 	surroundingsOf,
 	viewOf,
-	type Axis
+	type Axis,
+	type Edges
 } from './scroller.ts';
 
 /** From the edge of the box to the far side of a thumb at its widest (scrollbar.css): what is seen can be pressed. */
@@ -29,6 +30,8 @@ export class Bar {
 	readonly #thumb = document.createElement('div');
 	readonly #fading: Animation;
 	readonly #watch = new ResizeObserver(() => this.place());
+	/** Where the box began when the bar was put on it. */
+	#corner: Pick<Edges, 'left' | 'top'> = { left: 0, top: 0 };
 	#reversed = false;
 	#trackFrom = 0;
 	#track = 0;
@@ -64,6 +67,7 @@ export class Bar {
 		if (!scrolls(box, axis)) return this.remove();
 		this.#reversed = isReversed(box, axis);
 		const edges = edgesOf(box);
+		this.#corner = edges;
 		const { seen, zIndex } = surroundingsOf(box);
 		// the corner belongs to the handle, or to the other bar
 		const taken =
@@ -102,6 +106,12 @@ export class Bar {
 				.join(' ')})`
 		});
 		this.follow();
+	}
+
+	/** Whether the box still begins there, to the pixel. A change of its size puts the bar on it anew by itself. */
+	get isInPlace(): boolean {
+		const { left, top } = edgesOf(this.box);
+		return Math.abs(left - this.#corner.left) < 1 && Math.abs(top - this.#corner.top) < 1;
 	}
 
 	/** Moves the thumb to where the box has been scrolled. */

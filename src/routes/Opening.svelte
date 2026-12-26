@@ -9,7 +9,7 @@
 </script>
 
 <section class="opening container">
-	<div class="stage"><Mark class="figure" /></div>
+	<div class="stage"><Mark of="home" class="figure" /></div>
 	<div class="relative py-4 md:py-7 lg:max-w-[48%] lg:py-8 xl:max-w-[52%] xl:py-10">
 		<h1 class="heading">Olympiad problems, <br />all in one place</h1>
 		<p
@@ -41,7 +41,7 @@
 		<ul aria-label="Subjects" class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
 			{#each subjectList as [id, { name, href }] (id)}
 				<li class="flex items-center gap-1.5">
-					<SubjectMark subject={id} />
+					<SubjectMark topic={id} />
 					<a {href} class="text-link">{name}</a>
 				</li>
 			{/each}

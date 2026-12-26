@@ -13,7 +13,7 @@
 	<div class="problem-text mt-3">{@html problem.html}</div>
 	<p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
 		<span class="flex items-center gap-1.5">
-			<SubjectMark subject={problem.subject} />{subjects[problem.subject].name}
+			<SubjectMark topic={problem.subject} />{subjects[problem.subject].name}
 		</span>
 		<span>Difficulty {problem.difficulty} out of 10</span>
 		<a href={problem.href} class="text-link">Read it in the Database</a>

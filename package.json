@@ -12,13 +12,14 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync",
 		"look": "node scripts/take-look.ts",
+		"look:check": "node scripts/take-look.ts --check",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check .",
 		"format": "prettier --write .",
 		"test": "playwright test",
 		"test:live": "playwright test -c playwright.live.config.ts",
-		"verify": "npm run check && npm run lint && npm test"
+		"verify": "npm run look:check && npm run check && npm run lint && npm test"
 	},
 	"devDependencies": {
 		"@lucide/svelte": "1.96.0",
