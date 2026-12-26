@@ -8,8 +8,11 @@ import { Bar, BREADTH } from './bar.ts';
 import { edgesOf, scrolls, type Axis } from './scroller.ts';
 
 const AXES: readonly Axis[] = ['y', 'x'];
-/** As near to its edge the pointer brings out the bar of a box. */
-const REACH = 40;
+/**
+ * As near to its edge the pointer brings out the bar of a box. Along the lower edge only on the bar itself: what
+ * scrolls sideways may be a single line, which is to be read with the pointer on it.
+ */
+const REACH: Readonly<Record<Axis, number>> = { y: 40, x: BREADTH };
 
 /** Starts drawing, once for a site. Returns what ends it. */
 export function drawScrollbars(): () => void {
@@ -57,7 +60,7 @@ export function drawScrollbars(): () => void {
 			if (x < left || x > right || y < top || y > bottom) continue;
 			for (const axis of AXES) {
 				const distance = axis === 'x' ? bottom - y : right - x;
-				if (distance > REACH || !scrolls(box, axis)) continue;
+				if (distance > REACH[axis] || !scrolls(box, axis)) continue;
 				const bar = show(box, axis);
 				if (distance >= least) continue;
 				least = distance;
@@ -80,7 +83,9 @@ export function drawScrollbars(): () => void {
 	}
 
 	function onPointerMove(event: PointerEvent): void {
-		if (held) held.drag(event);
+		// a menu or a message of the browser may have kept the release to itself
+		if (held && event.buttons === 0) onRelease(event);
+		else if (held) held.drag(event);
 		// a finger scrolls the content itself, and a pressed button is about something else
 		else if (event.pointerType !== 'touch' && event.buttons === 0) {
 			lookAround(event.target, event.clientX, event.clientY);

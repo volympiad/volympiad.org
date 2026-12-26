@@ -111,6 +111,16 @@ export async function provePageBar(page: Page): Promise<void> {
 	await page.mouse.up();
 	expect(await page.evaluate(() => String(getSelection())), 'no text is selected').toBe('');
 
+	// a menu of the browser keeps the release to itself: the first movement without a button lets go
+	await page.mouse.move(width - 5, INSET + length / 2);
+	await page.mouse.down();
+	await page.evaluate(() => {
+		document.body.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, buttons: 0 }));
+	});
+	await page.mouse.move(width - 200, height - 1, { steps: 3 });
+	expect(await scrollTopOf(page), 'the thumb is no longer held').toBe(0);
+	await page.mouse.up();
+
 	// the track is pressed below the thumb: the thumb goes there, by its middle
 	const at = Math.round((INSET + length + height) / 2);
 	await page.mouse.click(width - 5, at);
