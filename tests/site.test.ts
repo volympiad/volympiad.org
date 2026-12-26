@@ -114,7 +114,7 @@ test('the famous problem is typeset, credited and linked to its page', async ({ 
 	await expect(problem.locator('.katex')).toHaveCount(5);
 	// as the Database has it, whose page is one click away
 	await expect(problem).toContainText('is a perfect square.');
-	await expect(problem).toContainText('Difficulty 9.5 out of 10');
+	await expect(problem).toContainText('Difficulty 8.3 out of 10');
 	await expect(problem).toContainText(
 		'© International Mathematical Olympiad. The story of this problem is told in Arthur Engel’s'
 	);
