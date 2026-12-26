@@ -23,6 +23,16 @@ test('every link into the other sites leads to a page, and to the place on it th
 	}
 });
 
+test('the source code of the Database is public, and anyone can open an issue there', async ({
+	request
+}) => {
+	const { pathname } = new URL(links.databaseCode);
+	// GitHub's own issues page answers 200 even where issues are switched off
+	const response = await request.get(`https://api.github.com/repos${pathname}`);
+	expect(response.status(), links.databaseCode).toBe(200);
+	expect(await response.json()).toMatchObject({ full_name: pathname.slice(1), has_issues: true });
+});
+
 test('the front page of the Database gives the same size of the library', async ({ page }) => {
 	await page.goto(new URL(links.contribute).origin);
 	await expect(page.getByRole('main')).toContainText(librarySize);

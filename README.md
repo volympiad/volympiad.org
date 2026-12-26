@@ -70,6 +70,6 @@ The page leads into the other three sites, so push it after they are live, and o
 npm run test:live
 ```
 
-It builds the page here and reads the live sites: every link leads to a page (the Arena's front page needs the places `#rooms`
-and `#start`), the Database gives the same size of the library, and the Arena lets this site count its open rooms. If the size
-differs, correct `librarySize`.
+It builds the page here and reads the live sites and GitHub: every link into the other sites leads to a page (the Arena's front
+page needs the places `#rooms` and `#start`), the code of the Database is public and has its issues switched on, the Database gives
+the same size of the library, and the Arena lets this site count its open rooms. If the size differs, correct `librarySize`.
