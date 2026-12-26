@@ -4,8 +4,7 @@
 	 * square on the hypotenuse into two rectangles, each as large as the square on the leg above it.
 	 * Equal areas have one fill. The triangle is 3-4-5, on a hypotenuse of 100.
 	 */
-	let className = '';
-	export { className as class };
+	let { class: className = '' }: { class?: string } = $props();
 </script>
 
 <svg

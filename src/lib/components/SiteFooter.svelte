@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { links, products, site } from '$lib/siteConfig';
+	import { links, products, site } from '#lib/siteConfig.ts';
 
 	const link = 'underline-offset-4 hover:text-foreground hover:underline';
 </script>

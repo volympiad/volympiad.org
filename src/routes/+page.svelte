@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { links, products, site } from '$lib/siteConfig';
-	import type { PageData } from './$types';
+	import { links, products, site } from '#lib/siteConfig.ts';
+	import type { PageProps } from './$types';
 	import FamousProblem from './FamousProblem.svelte';
 	import Opening from './Opening.svelte';
 	import OpenRooms from './OpenRooms.svelte';
 	import ProductPanel from './ProductPanel.svelte';
 
-	export let data: PageData;
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>

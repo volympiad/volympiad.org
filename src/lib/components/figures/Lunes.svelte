@@ -3,8 +3,7 @@
 	 * The lunes of Hippocrates, drawn to measure on a triangle with sides 60, 80 and 100: a half circle on each side,
 	 * all three on the same side of the longest. The two crescents together are exactly as large as the triangle.
 	 */
-	let className = '';
-	export { className as class };
+	let { class: className = '' }: { class?: string } = $props();
 </script>
 
 <svg

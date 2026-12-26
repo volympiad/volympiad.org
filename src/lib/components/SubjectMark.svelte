@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { SubjectId } from '$lib/siteConfig';
+	import type { SubjectId } from '#lib/siteConfig.ts';
 
 	/**
 	 * The shape and color of a subject, the same on all sites. It always stands beside the subject's
 	 * name, as high as a capital letter.
 	 */
-	export let subject: SubjectId;
+	let { subject }: { subject: SubjectId } = $props();
 
 	const COLORS: Record<SubjectId, string> = {
 		algebra: 'text-blue',

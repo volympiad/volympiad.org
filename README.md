@@ -1,7 +1,8 @@
 # Virtual Olympiad landing page
 
 The page at [volympiad.org](https://volympiad.org): what Virtual Olympiad is, a search field that goes to the Database, and the
-way to the Database, Judge and the Arena. SvelteKit 2, Svelte 4, Tailwind 3.
+way to the Database, Judge and the Arena. SvelteKit 3, Svelte 5 with runes, Tailwind 4, as on those three. All of it is
+built ahead: there is no server code.
 
 ## Commands
 
@@ -11,6 +12,8 @@ Requirements: Node 24, npm 11.
 npm ci
 npx playwright install chromium   # once, for the tests
 npm run dev                       # http://localhost:5173
+npm run build                     # the page as it is published, in .svelte-kit/cloudflare
+npm run preview                   # shows that folder on http://localhost:4173, as Cloudflare Pages does
 npm run verify                    # types, formatting, production build, browser tests
 npm run test:live                 # before a push, see Deployment
 ```
@@ -31,18 +34,19 @@ wide with one as without, and `tests/scrollbars.test.ts` tries the site's own sc
 | `src/lib/openRooms.ts`            | How many rooms are open in the Arena                                                                                  |
 | `src/lib/look/`                   | Fonts, colors and shared classes, see below                                                                           |
 | `src/lib/scrollbar/`              | The scroll bar, drawn over the page where it takes no room; the same on all four sites                                |
-| `src/routes/team/+server.ts`      | Sends the former team page to the home page                                                                           |
+| `src/routes/404/`                 | The page for an address that does not exist, see Deployment                                                           |
 | `static/`                         | Icons, `link-preview.png` (1200 x 630), and the fonts Geist, Libre Caslon and New Computer Modern with their licenses |
+| `static/_redirects`, `_headers`   | Rules for Cloudflare Pages: the former team page leads to the home page; built files are kept by the browser          |
+| `scripts/answer-as-pages.ts`      | Makes `npm run preview` and the tests follow `_redirects` and show `404.html`                                         |
 
 **The size of the library** ("over 129,000 problems …") is typed by hand in one place, `librarySize` in `siteConfig.ts`, in the
 words of the Database's front page. `npm run test:live` fails when the two differ.
 
 **The look** is the same on all four sites and is changed in the Database first. `npm run look` then takes it from
-`../database`: `fonts.css`, `tokens.css` and the scroll bar with its checks as they are, and `look.css` rewritten for
-Tailwind 3 by `scripts/take-look.mjs`.
-`tailwind.theme.js`, which gives Tailwind the names of the colors and fonts, is written by hand, and so are the three figures,
-which are those of the front pages of the Database, Judge and the Arena. One thing differs here: the panels keep their colors in
-the dark theme (`src/app.css`), because three of them stand side by side.
+`../database`: the files in `src/lib/look/`, the scroll bar and its checks, all unchanged. The components are this site's own;
+the three figures are those of the front pages of the Database, Judge and the Arena. Two things differ here, both in
+`src/routes/layout.css`: the panels keep their colors in the dark theme, because three of them stand side by side, and what
+changes under the pointer also changes under a finger.
 
 **Open rooms.** The page is static. After it has loaded it asks `https://arena.volympiad.org/lobby` for the public rooms and says
 how many there are. The Arena allows this for `https://volympiad.org` only, so a local copy does not ask. Without an answer, or
@@ -50,8 +54,13 @@ with no rooms, nothing is said.
 
 ## Deployment
 
-Cloudflare Pages builds `main` with `npm run build` and `adapter-auto`, so a push publishes the page. The home page is
-prerendered; the redirect and the error page run in the Pages function.
+Cloudflare Pages builds `main` with `npm run build` and publishes `.svelte-kit/cloudflare`, so a push publishes the page. What
+the build needs is in the repository, and nothing has to be set at Cloudflare:
+
+- `.node-version` names the version of Node. The build image brings an older one, which SvelteKit does not run on.
+- `adapter-static` writes files only, into the folder with that name (`vite.config.ts`). `adapter-cloudflare` is of no use here:
+  since its version 10 it builds for Workers, not for Pages.
+- Pages answers an unknown address with `404.html`, which is the route `/404`, and `/team` by `static/_redirects`.
 
 The page leads into the other three sites, so push it after they are live, and only when this passes:
 

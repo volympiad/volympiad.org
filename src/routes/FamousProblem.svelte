@@ -1,9 +1,9 @@
 <script lang="ts">
-	import SubjectMark from '$lib/components/SubjectMark.svelte';
-	import { subjects } from '$lib/siteConfig';
+	import SubjectMark from '#lib/components/SubjectMark.svelte';
+	import { subjects } from '#lib/siteConfig.ts';
 	import type { PageData } from './$types';
 
-	export let problem: PageData['famousProblem'];
+	let { problem }: { problem: PageData['famousProblem'] } = $props();
 </script>
 
 <article>

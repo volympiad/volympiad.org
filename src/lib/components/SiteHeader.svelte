@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { products, site } from '$lib/siteConfig';
+	import { products, site } from '#lib/siteConfig.ts';
 	import Mark from './Mark.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 </script>
 
-<header class="site-band sticky top-0 z-50 w-full border-b bg-background">
+<header class="sticky top-0 z-50 w-full border-b bg-background site-band">
 	<div class="container flex h-14 items-center gap-4 md:gap-10">
 		<a
 			href="/"
-			class="flex shrink-0 select-none items-center gap-2.5 font-title text-[1.0625rem] font-bold leading-none"
+			class="flex shrink-0 items-center gap-2.5 font-title text-[1.0625rem] leading-none font-bold select-none"
 		>
 			<Mark class="h-8 w-8" />
 			{site.name}

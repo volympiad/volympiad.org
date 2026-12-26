@@ -1,4 +1,4 @@
-import { links, site } from './siteConfig';
+import { links, site } from './siteConfig.ts';
 
 const TIMEOUT_MS = 5000;
 

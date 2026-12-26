@@ -3,8 +3,7 @@
 	 * The first problem of Euclid's Elements: on a given line, make a triangle with three equal sides. Two circles
 	 * around its ends, each through the other end, meet at the third corner.
 	 */
-	let className = '';
-	export { className as class };
+	let { class: className = '' }: { class?: string } = $props();
 </script>
 
 <svg

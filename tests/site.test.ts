@@ -78,6 +78,12 @@ test.describe('without JavaScript', () => {
 		await expect(page).toHaveURL(`${DATABASE}/search?q=IMO+1988+Problem+6`);
 	});
 
+	test('an unknown address far down gets the 404 page, and its look', async ({ page }) => {
+		expect((await page.goto('/no/such/page'))?.status()).toBe(404);
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+		await expect(page.getByRole('banner')).toHaveCSS('position', 'sticky');
+	});
+
 	test('no button is shown that would do nothing', async ({ page }) => {
 		await page.goto('/');
 		await expect(page.getByRole('button')).toHaveText(['Search']);

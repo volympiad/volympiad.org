@@ -1,7 +1,6 @@
 <script lang="ts">
 	/** The mark of Virtual Olympiad: a blue V and a yellow O that overlap in red. */
-	let className = '';
-	export { className as class };
+	let { class: className = '' }: { class?: string } = $props();
 </script>
 
 <!-- The areas share their edges; the overlap reaches a little under its neighbors, so no seam shows. -->

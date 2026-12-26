@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Search from 'lucide-svelte/icons/search';
-	import Button from '$lib/components/Button.svelte';
-	import Mark from '$lib/components/Mark.svelte';
-	import SubjectMark from '$lib/components/SubjectMark.svelte';
-	import { librarySize, search, subjects, type SubjectId } from '$lib/siteConfig';
+	import Search from '@lucide/svelte/icons/search';
+	import Button from '#lib/components/Button.svelte';
+	import Mark from '#lib/components/Mark.svelte';
+	import SubjectMark from '#lib/components/SubjectMark.svelte';
+	import { librarySize, search, subjects, type SubjectId } from '#lib/siteConfig.ts';
 
 	const subjectList = Object.entries(subjects) as [SubjectId, (typeof subjects)[SubjectId]][];
 </script>
@@ -13,7 +13,7 @@
 	<div class="relative py-4 md:py-7 lg:max-w-[48%] lg:py-8 xl:max-w-[52%] xl:py-10">
 		<h1 class="heading">Olympiad problems, <br />all in one place</h1>
 		<p
-			class="mt-3.5 max-w-[34rem] text-pretty text-[1.0625rem] md:text-lg md:leading-relaxed lg:mt-5"
+			class="mt-3.5 max-w-[34rem] text-[1.0625rem] text-pretty md:text-lg md:leading-relaxed lg:mt-5"
 		>
 			On Virtual Olympiad you can search {librarySize}, solve them, and race your friends through
 			them. It’s free.
@@ -23,16 +23,17 @@
 			<div class="relative min-w-0 flex-1">
 				<!-- the narrowest phones have room for the hint in the field, but not for this beside it -->
 				<Search
-					class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground max-[359px]:hidden"
+					class="pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-muted-foreground max-[360px]:hidden"
 					aria-hidden="true"
 				/>
+				<!-- `appearance`: Safari draws a search field in its own way otherwise -->
 				<input
 					id="q"
 					name={search.field}
 					type="search"
 					placeholder="Contest, topic or words"
 					maxlength={search.maxLength}
-					class="relative h-[3.25rem] w-full border-2 border-r-0 border-foreground bg-transparent pl-10 pr-2 placeholder:text-muted-foreground max-[359px]:pl-3 max-[359px]:pr-1"
+					class="relative h-[3.25rem] w-full [appearance:textfield] border-2 border-r-0 border-foreground bg-transparent pr-2 pl-10 placeholder:text-muted-foreground max-[360px]:pr-1 max-[360px]:pl-3"
 				/>
 			</div>
 			<Button type="submit" size="lg">Search</Button>

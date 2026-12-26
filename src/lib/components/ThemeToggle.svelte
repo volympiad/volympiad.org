@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Moon from 'lucide-svelte/icons/moon';
-	import Sun from 'lucide-svelte/icons/sun';
+	import Moon from '@lucide/svelte/icons/moon';
+	import Sun from '@lucide/svelte/icons/sun';
 	import { onMount } from 'svelte';
 	import Button from './Button.svelte';
 
 	/** A click before the script has loaded would be lost, so the button waits for it. */
-	let ready = false;
+	let ready = $state(false);
 	onMount(() => {
 		ready = true;
 	});
@@ -24,7 +24,7 @@
 	}
 </script>
 
-<Button on:click={toggle} disabled={!ready} variant="ghost" size="icon">
+<Button onclick={toggle} disabled={!ready} variant="ghost" size="icon">
 	<Sun class="h-4 w-4 dark:hidden" aria-hidden="true" />
 	<Moon class="hidden h-4 w-4 dark:block" aria-hidden="true" />
 	<span class="sr-only">Switch between light and dark</span>

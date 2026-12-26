@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+/* fonts, colors and shared utilities, the same on every site of Virtual Olympiad */
+@import '../lib/look/fonts.css';
+@import '../lib/look/tokens.css';
+@import '../lib/look/look.css';
+@import '../lib/scrollbar/scrollbar.css';
+
+@custom-variant dark (&:is(.dark *));
+/* on a touch screen too, where a control shows with it that it was tapped */
+@custom-variant hover (&:hover);
+
+/*
+ * The look gives a page one panel, set on <html>, and makes it dark in the dark theme. Here three panels stand side
+ * by side and are told apart by their colors, so each sets its own and keeps it in both themes.
+ */
+main [data-site] {
+	--panel-figure: var(--on-panel);
+}

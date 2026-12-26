@@ -1,4 +1,4 @@
-import { renderMath } from './math';
+import { renderMath } from './math.ts';
 
 /** The problem on the front page: text, subject and difficulty as the Database has them. */
 export const famousProblem = {

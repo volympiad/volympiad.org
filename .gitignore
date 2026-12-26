@@ -1,11 +1,18 @@
-.DS_Store
 node_modules
-/build
+
+# Output
 /.svelte-kit
-/package
+
+# OS
+.DS_Store
+
+# Env
 .env
 .env.*
 !.env.example
-vite.config.js.timestamp-*
+
+# Vite
 vite.config.ts.timestamp-*
+
+# Playwright
 test-results
