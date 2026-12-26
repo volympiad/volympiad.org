@@ -1,4 +1,5 @@
-# As the Cloudflare adapter of SvelteKit sets them. The names of the immutable files change with what is in them.
+# As the Cloudflare adapter of SvelteKit has them. The names of the immutable files change with what is in them; for every
+# other file Pages by itself has the browser ask again each time.
 /_app/*
   X-Robots-Tag: noindex
 /_app/immutable/*

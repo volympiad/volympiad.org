@@ -13,7 +13,7 @@ npm ci
 npx playwright install chromium   # once, for the tests
 npm run dev                       # http://localhost:5173
 npm run build                     # the page as it is published, in .svelte-kit/cloudflare
-npm run preview                   # shows that folder on http://localhost:4173, as Cloudflare Pages does
+npm run preview                   # the built page on http://localhost:4173, with the answers of Cloudflare Pages
 npm run verify                    # types, formatting, production build, browser tests
 npm run test:live                 # before a push, see Deployment
 ```
@@ -59,7 +59,7 @@ the build needs is in the repository, and nothing has to be set at Cloudflare:
 
 - `.node-version` names the version of Node. The build image brings an older one, which SvelteKit does not run on.
 - `adapter-static` writes files only, into the folder with that name (`vite.config.ts`). `adapter-cloudflare` is of no use here:
-  since its version 10 it builds for Workers, not for Pages.
+  since its version 9 it builds for Workers and refuses Pages.
 - Pages answers an unknown address with `404.html`, which is the route `/404`, and `/team` by `static/_redirects`.
 
 The page leads into the other three sites, so push it after they are live, and only when this passes:

@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import type { Plugin } from 'vite';
 
 /**
- * Makes `vite preview`, and with it the tests, answer as Cloudflare Pages does: from the published folder alone, by its
- * `_redirects` and with its `404.html`. By itself the preview would run server code, which Pages does not have.
+ * Makes `vite preview`, and with it the tests, answer as Cloudflare Pages does: by the `_redirects` of the published
+ * folder, and with its `404.html` for what is not in it. By itself the preview would run server code there, which Pages
+ * does not have. What is in the folder SvelteKit sends, from the build output that the adapter copied.
  */
 export function answerAsPages(folder: string): Plugin {
 	return {
