@@ -31,6 +31,10 @@
 	--color-red: var(--red);
 	--color-blue: var(--blue);
 	--color-yellow: var(--yellow);
+	--color-topic-algebra: var(--topic-algebra);
+	--color-topic-combinatorics: var(--topic-combinatorics);
+	--color-topic-geometry: var(--topic-geometry);
+	--color-topic-number-theory: var(--topic-number-theory);
 	--color-site: var(--site);
 
 	--radius-sm: var(--radius);

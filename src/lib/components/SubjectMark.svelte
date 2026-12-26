@@ -8,10 +8,10 @@
 	let { subject }: { subject: SubjectId } = $props();
 
 	const COLORS: Record<SubjectId, string> = {
-		algebra: 'text-blue',
-		geometry: 'text-red',
-		combinatorics: 'text-yellow',
-		'number-theory': 'text-foreground'
+		algebra: 'text-topic-algebra',
+		geometry: 'text-topic-geometry',
+		combinatorics: 'text-topic-combinatorics',
+		'number-theory': 'text-topic-number-theory'
 	};
 </script>
 

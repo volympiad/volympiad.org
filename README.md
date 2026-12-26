@@ -39,7 +39,7 @@ wide with one as without, and `tests/scrollbars.test.ts` tries the site's own sc
 | `static/_redirects`, `_headers`   | Rules for Cloudflare Pages: the former team page leads to the home page; built files are kept by the browser          |
 | `scripts/answer-as-pages.ts`      | Makes `npm run preview` and the tests follow `_redirects` and show `404.html`                                         |
 
-**The size of the library** ("over 129,000 problems …") is typed by hand in one place, `librarySize` in `siteConfig.ts`, in the
+**The size of the library** ("over 125,000 problems …") is typed by hand in one place, `librarySize` in `siteConfig.ts`, in the
 words of the Database's front page. `npm run test:live` fails when the two differ.
 
 **The look** is the same on all four sites and is changed in the Database first. `npm run look` then takes it from

@@ -136,6 +136,7 @@ export async function provePageBar(page: Page): Promise<void> {
 	await expect.poll(() => scrollTopOf(page)).toBeGreaterThan(Math.min(range, height / 2) - 5);
 	await page.keyboard.press('End');
 	await expect.poll(() => scrollTopOf(page)).toBeCloseTo(range, -0.5);
+	await atRest(page);
 	expect((await barsOf(page))[0]!.thumb.bottom).toBeCloseTo(height - INSET, 0);
 	await page.keyboard.press('Home');
 	await expect(bars).toHaveCount(0);

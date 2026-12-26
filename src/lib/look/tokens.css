@@ -1,8 +1,9 @@
 /*
  * The colors of Virtual Olympiad. The same file on every site; `node contrast.mjs` proves its pairs.
  *
- * Ink on paper, and three flat colors for what they mean: a subject, a site, right and wrong. Red, blue and yellow
- * are lighter in the dark theme until text in them can be read; yellow is never the color of text on white.
+ * Ink on paper, and flat colors for what they mean: red, blue and yellow for a site, those and green for a subject,
+ * others for right and wrong. Red, blue and green are lighter in the dark theme until text in them can be read;
+ * yellow is never the color of text on white.
  */
 :root {
 	--background: #fff;
@@ -26,9 +27,16 @@
 
 	--red: #d4281c;
 	--blue: #12508f;
+	--green: #237a3b;
 	--yellow: #f6b80c;
 	/* the line around a yellow shape, which white paper alone does not set off */
 	--yellow-edge: #a87a00;
+
+	/* the main subjects, each with a shape of its own (SubjectMark); every other subject is gray */
+	--topic-algebra: var(--red);
+	--topic-combinatorics: var(--yellow);
+	--topic-geometry: var(--green);
+	--topic-number-theory: var(--blue);
 
 	/* corners are square; the scale of Tailwind follows */
 	--radius: 0;
@@ -58,6 +66,7 @@
 
 	--red: #ec4a3a;
 	--blue: #4a93e0;
+	--green: #5dbb78;
 	--yellow-edge: var(--yellow);
 }
 
