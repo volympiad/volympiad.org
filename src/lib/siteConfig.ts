@@ -4,7 +4,7 @@
  * The size of the library, word for word as on the front page of the Database. This is the only
  * place that says it, and `npm run test:live` compares the two.
  */
-export const librarySize = 'over 125,000 problems from over 540 math contests';
+export const librarySize = 'over 123,000 problems from over 540 math contests';
 
 export const site = {
 	name: 'Virtual Olympiad',
