@@ -50,9 +50,14 @@ test('the theme button changes its own color under the pointer, and gets no box'
 	await expect(button).toHaveCSS('outline', /^2px solid/);
 });
 
-test('the header has no way to the source code, the footer has', async ({ page }) => {
+test('only the source code of the Database is linked, in the text and in the footer', async ({
+	page
+}) => {
 	await page.goto('/');
 	const source = page.locator('a[href*="github.com"]');
-	await expect(page.getByRole('banner').locator(source)).toHaveCount(0);
-	await expect(page.getByRole('contentinfo').locator(source)).toHaveText('Source code');
+	await expect(source).toHaveText(['source code of the Database', 'Database source code']);
+	for (const link of await source.all()) {
+		await expect(link).toHaveAttribute('href', 'https://github.com/volympiad/database');
+	}
+	await expect(page.getByRole('contentinfo').locator(source)).toHaveCount(1);
 });

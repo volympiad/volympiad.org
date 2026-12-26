@@ -55,8 +55,8 @@
 		<h2 id="about" class="title-part">About</h2>
 		<div class="max-w-[40rem] space-y-3 text-pretty">
 			<p>
-				Virtual Olympiad is free and has no ads, and its
-				<a href={links.github} class="text-link">source code</a> is public.
+				Virtual Olympiad is free and has no ads. The
+				<a href={links.databaseCode} class="text-link">source code of the Database</a> is public.
 			</p>
 			<p>
 				You don’t need an account to read the Database. To solve problems on Judge or play in the

@@ -19,7 +19,8 @@ const ARENA = 'https://arena.volympiad.org';
 
 export const links = {
 	author: 'https://charlesran.com',
-	github: 'https://github.com/virtual-olympiad',
+	/** The Database is the only site whose code is public. */
+	databaseCode: 'https://github.com/volympiad/database',
 	contribute: `${DATABASE}/contribute`,
 	rights: `${DATABASE}/rights`,
 	/** The public rooms of the Arena, as JSON. */

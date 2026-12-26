@@ -2,6 +2,7 @@
 	"name": "vo",
 	"version": "0.0.1",
 	"private": true,
+	"license": "UNLICENSED",
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*"

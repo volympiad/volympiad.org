@@ -14,7 +14,7 @@
 				Charles Ran
 			</a>
 			<span aria-hidden="true" class="mx-1.5">·</span>
-			<a href={links.github} class={link}>Source code</a>
+			<a href={links.databaseCode} class={link}>Database source code</a>
 		</p>
 		<nav aria-label="Virtual Olympiad">
 			<ul class="flex flex-wrap gap-x-5 gap-y-2">
