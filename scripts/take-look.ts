@@ -20,6 +20,7 @@ const SHARED = [
 	'src/lib/scrollbar/scrollbar.css',
 	'src/lib/scrollbar/scrollbars.ts',
 	'src/lib/scrollbar/scroller.ts',
+	'tests/hover-backgrounds.ts',
 	'tests/scrollbar-checks.ts'
 ];
 const database = new URL('../../database/', import.meta.url);

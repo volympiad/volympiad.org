@@ -44,8 +44,8 @@ wide with one as without, and `tests/scrollbars.test.ts` tries the site's own sc
 words of the Database's front page. `npm run test:live` fails when the two differ.
 
 **The look** is the same on all four sites and is changed in the Database first. `npm run look` then takes it from
-`../database`: the files in `src/lib/look/`, the scroll bar and its checks, `Mark` and `SubjectMark`, all unchanged;
-`scripts/take-look.ts` has the list, and `npm run verify` fails when a copy differs. The other components are this site's own;
+`../database`: the files in `src/lib/look/`, the scroll bar and its checks, the search for backgrounds under the pointer,
+`Mark` and `SubjectMark`, all unchanged; `scripts/take-look.ts` has the list, and `npm run verify` fails when a copy differs. The other components are this site's own;
 the three figures are those of the front pages of the Database, Judge and the Arena. Two things differ here, both in
 `src/routes/layout.css`: the panels keep their colors in the dark theme, because three of them stand side by side, and what
 changes under the pointer also changes under a finger.
