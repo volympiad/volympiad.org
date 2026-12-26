@@ -15,7 +15,7 @@
 		<span class="flex items-center gap-1.5">
 			<SubjectMark subject={problem.subject} />{subjects[problem.subject].name}
 		</span>
-		<span>Difficulty {problem.difficulty} out of 10 (an estimate)</span>
+		<span>Difficulty {problem.difficulty} out of 10</span>
 		<a href={problem.href} class="text-link">Read it in the Database</a>
 	</p>
 	<p class="mt-1.5 text-xs text-muted-foreground">{problem.credit}</p>

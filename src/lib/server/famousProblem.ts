@@ -5,7 +5,7 @@ export const famousProblem = {
 	title: 'IMO 1988 Problem 6',
 	href: 'https://db.volympiad.org/problem/imo-1988-6',
 	subject: 'number-theory' as const,
-	difficulty: '9.3',
+	difficulty: '9.5',
 	/** Safe to insert: typeset from our own source at build time. */
 	html: renderMath(
 		String.raw`Let $a$ and $b$ be positive integers such that $ab+1$ divides $a^2+b^2.$ Show that $$\frac{a^2+b^2}{ab+1}$$ is a perfect square.`
