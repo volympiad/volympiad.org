@@ -236,12 +236,11 @@
 	}
 }
 
-/* A page of one column to read and a narrow one beside it, which comes after it on a small screen. */
+/* A wide column and a narrow one beside it, which comes after it on a small screen. Running text in the wide one limits itself to 46rem. */
 @utility page-frame {
 	display: grid;
 	gap: 3rem 4rem;
 	@media (width >= 64rem) {
-		grid-template-columns: minmax(0, 46rem) 18rem;
-		justify-content: space-between;
+		grid-template-columns: minmax(0, 1fr) 18rem;
 	}
 }
