@@ -27,5 +27,5 @@
 <Button onclick={toggle} disabled={!ready} variant="ghost" size="icon">
 	<Sun class="h-4 w-4 dark:hidden" aria-hidden="true" />
 	<Moon class="hidden h-4 w-4 dark:block" aria-hidden="true" />
-	<span class="sr-only">Switch between light and dark</span>
+	<span class="sr-only">Toggle theme</span>
 </Button>

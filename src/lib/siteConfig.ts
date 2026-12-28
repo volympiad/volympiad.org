@@ -1,45 +1,47 @@
 /** Names, addresses and numbers of the site. */
 
 /**
- * The size of the library, word for word as on the front page of the Database. This is the only
- * place that says it, and `npm run test:live` compares the two.
+ * The size of the library: the numbers on the front page of the Database, rounded down to thousands and tens.
+ * This is the only place that says it, and `npm run test:live` compares the two.
  */
-export const librarySize = 'over 123,000 problems from over 540 math contests';
+export const library = { problems: 123_000, contests: 540 } as const;
+const problems = library.problems.toLocaleString('en');
 
 export const site = {
 	name: 'Virtual Olympiad',
 	url: 'https://volympiad.org',
-	title: 'Virtual Olympiad: olympiad problems, practice and live contests',
-	description: `Search ${librarySize}, solve them and play live contests with friends. Free, no ads.`
+	title: 'Virtual Olympiad: math contest problems, practice, and live games',
+	/** What it is, in one sentence. */
+	summary: `Search ${problems} problems from ${library.contests} contests, solve them, and race your friends. Free.`,
+	description: `Search ${problems} problems from ${library.contests} math contests, solve them, and play live games with friends. Free.`
 } as const;
 
-const DATABASE = 'https://db.volympiad.org';
 const JUDGE = 'https://judge.volympiad.org';
 const ARENA = 'https://arena.volympiad.org';
+const DATABASE = 'https://db.volympiad.org';
 
 export const links = {
 	author: 'https://charlesran.com',
 	/** The Database is the only site whose code is public. */
 	databaseCode: 'https://github.com/volympiad/database',
+	databaseFront: `${DATABASE}/`,
 	contribute: `${DATABASE}/contribute`,
 	rights: `${DATABASE}/rights`,
+	openRooms: `${ARENA}/#rooms`,
 	/** The public rooms of the Arena, as JSON. */
 	lobby: `${ARENA}/lobby`
 } as const;
 
-/** The search of the Database: a GET form with one field, as on its own front page. */
-export const search = { action: `${DATABASE}/search`, field: 'q', maxLength: 200 } as const;
+/** The search of Judge, where what it finds can be solved: a GET form with one field, as on Judge itself. */
+export const search = { action: `${JUDGE}/problems`, field: 'q', maxLength: 200 } as const;
 
-export type SubjectId = 'algebra' | 'geometry' | 'combinatorics' | 'number-theory';
+/** The contests most visitors come for, the easiest first. Each address is that of its page on Judge. */
+export const contests = ['AMC 8', 'AMC 10', 'AMC 12', 'AIME', 'USAMO', 'IMO'].map((name) => ({
+	name,
+	href: `${JUDGE}/contests/${name.replace(' ', '')}`
+}));
 
-export const subjects: Record<SubjectId, { name: string; href: string }> = {
-	algebra: { name: 'Algebra', href: `${search.action}?topic=algebra` },
-	geometry: { name: 'Geometry', href: `${search.action}?topic=geometry` },
-	combinatorics: { name: 'Combinatorics', href: `${search.action}?topic=combinatorics` },
-	'number-theory': { name: 'Number theory', href: `${search.action}?topic=number-theory` }
-};
-
-export type ProductId = 'database' | 'judge' | 'arena';
+export type ProductId = 'judge' | 'arena' | 'database';
 
 /** One of the three sites that this page leads to. */
 export interface Product {
@@ -57,27 +59,14 @@ export interface Product {
 /** In the order of the menu, the page and the footer. */
 export const products: Product[] = [
 	{
-		id: 'database',
-		name: 'Database',
-		href: DATABASE,
-		summary: 'Look up any problem, or read a whole contest from the first question to the last.',
-		shortcuts: [
-			{ title: 'Browse contests', href: `${DATABASE}/competitions` },
-			{ title: 'The first IMO, 1959', href: `${DATABASE}/contest/imo-1959` },
-			{ title: 'Search with filters', href: search.action }
-		],
-		open: 'Open the Database'
-	},
-	{
 		id: 'judge',
 		name: 'Judge',
 		href: JUDGE,
-		summary:
-			'Solve problems, take past contests against the clock and keep track of your progress.',
+		summary: 'Solve problems, take mock contests, and track your progress.',
 		shortcuts: [
-			{ title: 'Practice problems', href: `${JUDGE}/problems` },
-			{ title: 'Take a mock contest', href: `${JUDGE}/mocks` },
-			{ title: 'Problem lists', href: `${JUDGE}/lists` }
+			{ title: 'Problems', href: `${JUDGE}/problems` },
+			{ title: 'Contests', href: `${JUDGE}/contests` },
+			{ title: 'Mocks', href: `${JUDGE}/mocks` }
 		],
 		open: 'Open Judge'
 	},
@@ -85,12 +74,23 @@ export const products: Product[] = [
 		id: 'arena',
 		name: 'Arena',
 		href: ARENA,
-		summary: 'Race your friends through the same problems in live contests, alone or in teams.',
+		summary: 'Race your friends in live games.',
 		shortcuts: [
-			{ title: 'Open rooms', href: `${ARENA}/#rooms` },
-			{ title: 'Start a room', href: `${ARENA}/#start` },
+			{ title: 'Create room', href: `${ARENA}/#start` },
 			{ title: 'How to play', href: `${ARENA}/modes` }
 		],
-		open: 'Enter the Arena'
+		open: 'Open the Arena'
+	},
+	{
+		id: 'database',
+		name: 'Database',
+		href: DATABASE,
+		summary: 'Look up any problem or contest.',
+		shortcuts: [
+			{ title: 'Contests', href: `${DATABASE}/competitions` },
+			{ title: 'Search', href: `${DATABASE}/search` },
+			{ title: 'The first IMO, 1959', href: `${DATABASE}/contest/imo-1959` }
+		],
+		open: 'Open the Database'
 	}
 ];

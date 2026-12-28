@@ -6,7 +6,7 @@
 	import Pythagoras from '#lib/components/figures/Pythagoras.svelte';
 	import type { Product } from '#lib/siteConfig.ts';
 
-	/** One of the three sites, on a panel in its color. The children stand behind the first shortcut. */
+	/** One of the three sites, on a panel in its color. The children are more items of its list of shortcuts. */
 	let { product, children }: { product: Product; children?: Snippet } = $props();
 
 	/** The figure that the site has on its own front page. */
@@ -26,12 +26,10 @@
 		<div class="figure"><Figure class="h-full w-full" /></div>
 		<p class="summary mt-2.5 text-pretty md:mt-3">{product.summary}</p>
 		<ul class="shortcuts mt-3 flex flex-wrap gap-x-4 gap-y-1 md:block md:space-y-1">
-			{#each product.shortcuts as { title, href }, i (href)}
-				<li class="whitespace-nowrap">
-					<a {href} class="text-link">{title}</a>
-					{#if i === 0}{@render children?.()}{/if}
-				</li>
+			{#each product.shortcuts as { title, href } (href)}
+				<li class="whitespace-nowrap"><a {href} class="text-link">{title}</a></li>
 			{/each}
+			{@render children?.()}
 		</ul>
 		<div class="open mt-4 md:mt-6"><Button href={product.href}>{product.open}</Button></div>
 	</div>

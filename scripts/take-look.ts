@@ -11,7 +11,6 @@ import { copyFileSync, existsSync, readFileSync } from 'node:fs';
 
 const SHARED = [
 	'src/lib/components/Mark.svelte',
-	'src/lib/components/SubjectMark.svelte',
 	'src/lib/look/fonts.css',
 	'src/lib/look/look.css',
 	'src/lib/look/tokens.css',

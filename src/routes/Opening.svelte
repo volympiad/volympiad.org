@@ -2,24 +2,20 @@
 	import Search from '@lucide/svelte/icons/search';
 	import Button from '#lib/components/Button.svelte';
 	import Mark from '#lib/components/Mark.svelte';
-	import SubjectMark from '#lib/components/SubjectMark.svelte';
-	import { librarySize, search, subjects, type SubjectId } from '#lib/siteConfig.ts';
-
-	const subjectList = Object.entries(subjects) as [SubjectId, (typeof subjects)[SubjectId]][];
+	import { contests, search, site } from '#lib/siteConfig.ts';
 </script>
 
 <section class="opening container">
 	<div class="stage"><Mark of="home" class="figure" /></div>
 	<div class="relative py-4 md:py-7 lg:max-w-[48%] lg:py-8 xl:max-w-[52%] xl:py-10">
-		<h1 class="heading">Olympiad problems, <br />all in one place</h1>
+		<h1 class="heading">Math contests, <br />all in one place</h1>
 		<p
 			class="mt-3.5 max-w-[34rem] text-[1.0625rem] text-pretty md:text-lg md:leading-relaxed lg:mt-5"
 		>
-			On Virtual Olympiad you can search {librarySize}, solve them, and race your friends through
-			them. It’s free.
+			{site.summary}
 		</p>
 		<form action={search.action} role="search" class="mt-4 flex max-w-[38rem] lg:mt-6">
-			<label for="q" class="sr-only">Search the Database for</label>
+			<label for="q" class="sr-only">Search problems</label>
 			<div class="relative min-w-0 flex-1">
 				<!-- the narrowest phones have room for the hint in the field, but not for this beside it -->
 				<Search
@@ -31,19 +27,16 @@
 					id="q"
 					name={search.field}
 					type="search"
-					placeholder="Contest, topic or words"
+					placeholder="Contest, topic, or words"
 					maxlength={search.maxLength}
 					class="relative h-[3.25rem] w-full [appearance:textfield] border-2 border-r-0 border-foreground bg-transparent pr-2 pl-10 placeholder:text-muted-foreground max-[360px]:pr-1 max-[360px]:pl-3"
 				/>
 			</div>
 			<Button type="submit" size="lg">Search</Button>
 		</form>
-		<ul aria-label="Subjects" class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-			{#each subjectList as [id, { name, href }] (id)}
-				<li class="flex items-center gap-1.5">
-					<SubjectMark topic={id} />
-					<a {href} class="text-link">{name}</a>
-				</li>
+		<ul aria-label="Contests" class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm sm:gap-x-4">
+			{#each contests as { name, href } (name)}
+				<li><a {href} class="text-link">{name}</a></li>
 			{/each}
 		</ul>
 	</div>

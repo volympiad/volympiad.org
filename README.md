@@ -1,7 +1,7 @@
 # Virtual Olympiad landing page
 
-The page at [volympiad.org](https://volympiad.org): what Virtual Olympiad is, a search field that goes to the Database, and the
-way to the Database, Judge and the Arena. SvelteKit 3, Svelte 5 with runes, Tailwind 4, as on those three. All of it is
+The page at [volympiad.org](https://volympiad.org): what Virtual Olympiad is, a search field that goes to the problems of
+Judge, where they can be solved, and the way to Judge, the Arena and the Database. SvelteKit 3, Svelte 5 with runes, Tailwind 4, as on those three. All of it is
 built ahead: there is no server code.
 
 ## Commands
@@ -27,7 +27,7 @@ wide with one as without, and `tests/scrollbars.test.ts` tries the site's own sc
 
 | Path                              | What                                                                                                                  |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/siteConfig.ts`           | Names, addresses, the three sites with their links, the subjects, and the size of the library                         |
+| `src/lib/siteConfig.ts`           | Names, addresses, the three sites with their links, the contests people know, and the size of the library             |
 | `src/routes/+page.svelte`         | The page, made of the components beside it                                                                            |
 | `src/routes/Opening.svelte`       | The heading, the search field and the mark drawn large; its tip stands where two panels meet                          |
 | `src/routes/ProductPanel.svelte`  | A site on a panel in its color, with the figure of its own front page (`src/lib/components/figures/`)                 |
@@ -40,19 +40,19 @@ wide with one as without, and `tests/scrollbars.test.ts` tries the site's own sc
 | `static/_redirects`, `_headers`   | Rules for Cloudflare Pages: the former team page leads to the home page; built files are kept by the browser          |
 | `scripts/answer-as-pages.ts`      | Makes `npm run preview` and the tests follow `_redirects` and show `404.html`                                         |
 
-**The size of the library** ("over 123,000 problems …") is typed by hand in one place, `librarySize` in `siteConfig.ts`, in the
-words of the Database's front page. `npm run test:live` fails when the two differ.
+**The size of the library** ("123,000 problems from 540 contests") is typed by hand in one place, `library` in `siteConfig.ts`:
+the numbers on the Database's front page, rounded down. `npm run test:live` fails when they are out of date.
 
 **The look** is the same on all four sites and is changed in the Database first. `npm run look` then takes it from
 `../database`: the files in `src/lib/look/`, the scroll bar and its checks, the search for backgrounds under the pointer,
-`Mark` and `SubjectMark`, all unchanged; `scripts/take-look.ts` has the list, and `npm run verify` fails when a copy differs. The other components are this site's own;
-the three figures are those of the front pages of the Database, Judge and the Arena. Two things differ here, both in
-`src/routes/layout.css`: the panels keep their colors in the dark theme, because three of them stand side by side, and what
-changes under the pointer also changes under a finger.
+and `Mark`, all unchanged; `scripts/take-look.ts` has the list, and `npm run verify` fails when a copy differs. The other
+components are this site's own; the three figures are those of the front pages of Judge, the Arena and the Database. Two
+things differ here, both in `src/routes/layout.css`: the panels keep their colors in the dark theme, because three of them
+stand side by side, and what changes under the pointer also changes under a finger.
 
-**Open rooms.** The page is static. After it has loaded it asks `https://arena.volympiad.org/lobby` for the public rooms and says
-how many there are. The Arena allows this for `https://volympiad.org` only, so a local copy does not ask. Without an answer, or
-with no rooms, nothing is said.
+**Open rooms.** The page is static. After it has loaded it asks `https://arena.volympiad.org/lobby` for the public rooms and
+adds a link, "3 open rooms", to the panel of the Arena. The Arena allows this for `https://volympiad.org` only, so a local
+copy does not ask. Without an answer, or with no rooms, there is no link.
 
 ## Deployment
 
@@ -71,5 +71,6 @@ npm run test:live
 ```
 
 It builds the page here and reads the live sites and GitHub: every link into the other sites leads to a page (the Arena's front
-page needs the places `#rooms` and `#start`), the code of the Database is public and has its issues switched on, the Database gives
-the same size of the library, and the Arena lets this site count its open rooms. If the size differs, correct `librarySize`.
+page needs the place `#start`, and `#rooms` where rooms are open), the code of the Database is public and has its issues switched
+on, the size of the library is that of the Database, and the Arena lets this site count its open rooms. If the size differs,
+correct `library`.

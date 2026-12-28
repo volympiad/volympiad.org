@@ -22,6 +22,7 @@
 				{#each products as { id, name, href } (id)}
 					<li><a {href} class={link}>{name}</a></li>
 				{/each}
+				<li><a href={links.contribute} class={link}>Contribute</a></li>
 				<li><a href={links.rights} class={link}>Rights</a></li>
 			</ul>
 		</nav>

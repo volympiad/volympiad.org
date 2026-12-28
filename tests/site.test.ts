@@ -6,24 +6,13 @@ const ARENA = 'https://arena.volympiad.org';
 
 const products = [
 	{
-		name: 'Database',
-		url: DATABASE,
-		links: {
-			'Virtual Olympiad Database': DATABASE,
-			'Browse contests': `${DATABASE}/competitions`,
-			'The first IMO, 1959': `${DATABASE}/contest/imo-1959`,
-			'Search with filters': `${DATABASE}/search`,
-			'Open the Database': DATABASE
-		}
-	},
-	{
 		name: 'Judge',
 		url: JUDGE,
 		links: {
 			'Virtual Olympiad Judge': JUDGE,
-			'Practice problems': `${JUDGE}/problems`,
-			'Take a mock contest': `${JUDGE}/mocks`,
-			'Problem lists': `${JUDGE}/lists`,
+			Problems: `${JUDGE}/problems`,
+			Contests: `${JUDGE}/contests`,
+			Mocks: `${JUDGE}/mocks`,
 			'Open Judge': JUDGE
 		}
 	},
@@ -32,10 +21,20 @@ const products = [
 		url: ARENA,
 		links: {
 			'Virtual Olympiad Arena': ARENA,
-			'Open rooms': `${ARENA}/#rooms`,
-			'Start a room': `${ARENA}/#start`,
+			'Create room': `${ARENA}/#start`,
 			'How to play': `${ARENA}/modes`,
-			'Enter the Arena': ARENA
+			'Open the Arena': ARENA
+		}
+	},
+	{
+		name: 'Database',
+		url: DATABASE,
+		links: {
+			'Virtual Olympiad Database': DATABASE,
+			Contests: `${DATABASE}/competitions`,
+			Search: `${DATABASE}/search`,
+			'The first IMO, 1959': `${DATABASE}/contest/imo-1959`,
+			'Open the Database': DATABASE
 		}
 	}
 ];
@@ -46,7 +45,14 @@ const panelOf = (page: Page, name: string) =>
 test('header, footer and a panel each lead to every site', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-		'Olympiad problems, all in one place'
+		'Math contests, all in one place'
+	);
+
+	// was: the Database came first, where nothing can be solved
+	const names = products.map(({ name }) => name);
+	await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(names);
+	await expect(page.locator('main section[data-site] h2')).toHaveText(
+		names.map((name) => new RegExp(`${name}$`))
 	);
 
 	for (const { name, url, links } of products) {
@@ -70,12 +76,12 @@ test('header, footer and a panel each lead to every site', async ({ page }) => {
 test.describe('without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 
-	test('the search field leads to the search of the Database', async ({ page }) => {
-		await page.route(`${DATABASE}/**`, (route) => route.fulfill({ body: 'results' }));
+	test('the search field leads to problems that can be solved', async ({ page }) => {
+		await page.route(`${JUDGE}/**`, (route) => route.fulfill({ body: 'results' }));
 		await page.goto('/');
 		await page.getByRole('searchbox').fill('IMO 1988 Problem 6');
 		await page.getByRole('button', { name: 'Search' }).click();
-		await expect(page).toHaveURL(`${DATABASE}/search?q=IMO+1988+Problem+6`);
+		await expect(page).toHaveURL(`${JUDGE}/problems?q=IMO+1988+Problem+6`);
 	});
 
 	test('an unknown address far down gets the 404 page, and its look', async ({ page }) => {
@@ -90,22 +96,21 @@ test.describe('without JavaScript', () => {
 	});
 });
 
-test('every subject leads to its problems', async ({ page }) => {
+// was: nothing on the page said that it is for somebody who takes the AMC 8
+test('the contests people know lead to their pages on Judge', async ({ page }) => {
 	await page.goto('/');
-	const subjects = page.getByRole('list', { name: 'Subjects' }).getByRole('link');
-	await expect(subjects).toHaveText(['Algebra', 'Geometry', 'Combinatorics', 'Number theory']);
-	const hrefs = await subjects.evaluateAll((all) => all.map((link) => link.getAttribute('href')));
+	const contests = page.getByRole('list', { name: 'Contests' }).getByRole('link');
+	await expect(contests).toHaveText(['AMC 8', 'AMC 10', 'AMC 12', 'AIME', 'USAMO', 'IMO']);
+	const hrefs = await contests.evaluateAll((all) => all.map((link) => link.getAttribute('href')));
 	expect(hrefs).toEqual(
-		['algebra', 'geometry', 'combinatorics', 'number-theory'].map(
-			(slug) => `${DATABASE}/search?topic=${slug}`
-		)
+		['AMC8', 'AMC10', 'AMC12', 'AIME', 'USAMO', 'IMO'].map((slug) => `${JUDGE}/contests/${slug}`)
 	);
 });
 
 test('the famous problem is typeset, credited and linked to its page', async ({ page }) => {
 	await page.goto('/');
 	const problem = page.getByRole('article');
-	for (const name of ['IMO 1988 Problem 6', 'Read it in the Database']) {
+	for (const name of ['IMO 1988 Problem 6', 'Open in the Database']) {
 		await expect(problem.getByRole('link', { name })).toHaveAttribute(
 			'href',
 			`${DATABASE}/problem/imo-1988-6`
@@ -114,18 +119,19 @@ test('the famous problem is typeset, credited and linked to its page', async ({ 
 	await expect(problem.locator('.katex')).toHaveCount(5);
 	// as the Database has it, whose page is one click away
 	await expect(problem).toContainText('is a perfect square.');
-	await expect(problem).toContainText('Difficulty 8.3 out of 10');
+	await expect(problem).toContainText('Estimated difficulty 8.3');
+	// was: its subject beside it, which is a hint
+	await expect(problem).not.toContainText('Number theory');
 	await expect(problem).toContainText(
-		'© International Mathematical Olympiad. The story of this problem is told in Arthur Engel’s'
+		'© International Mathematical Olympiad. Story: Arthur Engel, “Problem-Solving Strategies”.'
 	);
 });
 
 test('it says how to contribute', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('link', { name: 'See how to contribute' })).toHaveAttribute(
-		'href',
-		`${DATABASE}/contribute`
-	);
+	await expect(
+		page.getByRole('contentinfo').getByRole('link', { name: 'Contribute' })
+	).toHaveAttribute('href', `${DATABASE}/contribute`);
 });
 
 test('a link to the site is shown with a title, a description and a picture', async ({ page }) => {
@@ -160,20 +166,17 @@ test('/team redirects to the home page', async ({ page, request }) => {
 test('an unknown address gets a 404 page with a way back', async ({ page }) => {
 	expect((await page.goto('/sponsor'))?.status()).toBe(404);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
-	await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute(
-		'href',
-		'/'
-	);
+	await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/');
 });
 
 for (const { width, height, visible } of [
-	{ width: 1920, height: 1000, visible: ['Database', 'Judge', 'Arena'] },
-	{ width: 1280, height: 860, visible: ['Database', 'Judge', 'Arena'] },
-	{ width: 1024, height: 768, visible: ['Database', 'Judge', 'Arena'] },
-	{ width: 768, height: 1024, visible: ['Database', 'Judge', 'Arena'] },
-	{ width: 360, height: 740, visible: ['Database', 'Judge'] },
+	{ width: 1920, height: 1000, visible: ['Judge', 'Arena', 'Database'] },
+	{ width: 1280, height: 860, visible: ['Judge', 'Arena', 'Database'] },
+	{ width: 1024, height: 768, visible: ['Judge', 'Arena', 'Database'] },
+	{ width: 768, height: 1024, visible: ['Judge', 'Arena', 'Database'] },
+	{ width: 360, height: 740, visible: ['Judge', 'Arena'] },
 	// also a desktop window of 1280 px at a zoom of 400%
-	{ width: 320, height: 640, visible: ['Database'] }
+	{ width: 320, height: 640, visible: ['Judge'] }
 ]) {
 	test(`at ${width} px the first screen names ${visible.join(', ')}, and nothing scrolls sideways`, async ({
 		page
@@ -247,10 +250,7 @@ test('on a wide window the panels reach both edges, and their text stays in the 
 		page
 			.getByRole('heading', { level, name })
 			.evaluate((heading) => heading.getBoundingClientRect().left);
-	expect(await left('Virtual Olympiad Database', 2)).toBeCloseTo(
-		await left('Olympiad problems', 1),
-		1
-	);
+	expect(await left('Virtual Olympiad Judge', 2)).toBeCloseTo(await left('Math contests', 1), 1);
 });
 
 test('the panels have three colors, the same ones in the dark theme', async ({ page }) => {
@@ -277,7 +277,7 @@ test('the theme button switches between light and dark, and the choice is kept',
 	await page.emulateMedia({ colorScheme: 'light' });
 	await page.goto('/');
 	await expect(page.locator('html')).not.toHaveClass(/dark/);
-	await page.getByRole('button', { name: 'Switch between light and dark' }).click();
+	await page.getByRole('button', { name: 'Toggle theme' }).click();
 	await expect(page.locator('html')).toHaveClass(/dark/);
 	await page.reload();
 	await expect(page.locator('html')).toHaveClass(/dark/);
@@ -306,10 +306,13 @@ test.describe('rooms open in the Arena', () => {
 			})
 		);
 
-	test('are counted', async ({ page, baseURL }) => {
+	test('are counted, with the way to them', async ({ page, baseURL }) => {
 		await answer(page, { rooms: [{}, {}, {}], online: 7 });
 		await openLiveSite(page, baseURL);
-		await expect(rooms(page)).toHaveText('(3 right now)');
+		await expect(rooms(page).getByRole('link', { name: '3 open rooms' })).toHaveAttribute(
+			'href',
+			`${ARENA}/#rooms`
+		);
 	});
 
 	for (const [situation, body, status] of [

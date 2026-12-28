@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { librarySize, links, products, site } from '../src/lib/siteConfig';
+import { library, links, products, site } from '../src/lib/siteConfig';
 
 const isOurs = (address: string) => new URL(address).hostname.endsWith('.volympiad.org');
 
@@ -33,9 +33,18 @@ test('the source code of the Database is public, and anyone can open an issue th
 	expect(await response.json()).toMatchObject({ full_name: pathname.slice(1), has_issues: true });
 });
 
-test('the front page of the Database gives the same size of the library', async ({ page }) => {
-	await page.goto(new URL(links.contribute).origin);
-	await expect(page.getByRole('main')).toContainText(librarySize);
+test('the size of the library is that on the front page of the Database, rounded down', async ({
+	page
+}) => {
+	await page.goto(links.databaseFront);
+	const size = await page.getByTestId('size').innerText();
+	const [problems, contests] = [...size.matchAll(/[\d,]+/g)].map(([number]) =>
+		Number(number.replaceAll(',', ''))
+	);
+	expect(library).toEqual({
+		problems: Math.floor(problems / 1000) * 1000,
+		contests: Math.floor(contests / 10) * 10
+	});
 });
 
 test('the Arena lets this site count its open rooms', async ({ request }) => {
