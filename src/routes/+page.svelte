@@ -24,7 +24,7 @@
 	<meta property="og:image:height" content="630" />
 	<meta
 		property="og:image:alt"
-		content="The logo, a V and an O that overlap, and the words: Virtual Olympiad. Read, practice and play olympiad math."
+		content="The logo, a V and an O that overlap, and the words: Virtual Olympiad. Math contest problems, practice, and live games."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
