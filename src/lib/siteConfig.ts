@@ -76,7 +76,7 @@ export const products: Product[] = [
 		href: ARENA,
 		summary: 'Race your friends in live games.',
 		shortcuts: [
-			{ title: 'Create room', href: `${ARENA}/#start` },
+			{ title: 'Create room', href: `${ARENA}/?start=any` },
 			{ title: 'How to play', href: `${ARENA}/modes` }
 		],
 		open: 'Open the Arena'

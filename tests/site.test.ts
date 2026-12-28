@@ -21,7 +21,8 @@ const products = [
 		url: ARENA,
 		links: {
 			'Virtual Olympiad Arena': ARENA,
-			'Create room': `${ARENA}/#start`,
+			// was: /#start, where nothing opens
+			'Create room': `${ARENA}/?start=any`,
 			'How to play': `${ARENA}/modes`,
 			'Open the Arena': ARENA
 		}
@@ -71,6 +72,15 @@ test('header, footer and a panel each lead to every site', async ({ page }) => {
 			).toHaveAttribute('href', url);
 		}
 	}
+});
+
+// was: the round edge of a crescent ended in a straight line
+test('the figure of the Arena is not cut at its box, which the arcs touch', async ({ page }) => {
+	await page.goto('/');
+	await expect(panelOf(page, 'Virtual Olympiad Arena').locator('svg')).toHaveCSS(
+		'overflow',
+		'visible'
+	);
 });
 
 test.describe('without JavaScript', () => {
