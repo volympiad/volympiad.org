@@ -244,3 +244,28 @@
 		grid-template-columns: minmax(0, 1fr) 18rem;
 	}
 }
+
+/* What opens a `<details>` in place: a small angle instead of the browser's triangle. On its <summary>. */
+@utility disclosure {
+	display: flex;
+	width: fit-content;
+	align-items: center;
+	gap: 0.5rem;
+	cursor: pointer;
+	list-style: none;
+	&::-webkit-details-marker {
+		display: none;
+	}
+	&::before {
+		content: '';
+		width: 0.4rem;
+		height: 0.4rem;
+		border: solid var(--muted-foreground);
+		border-width: 0 1.5px 1.5px 0;
+		rotate: -45deg;
+	}
+	details[open] > &::before {
+		rotate: 45deg;
+		translate: 0 -0.1rem;
+	}
+}
