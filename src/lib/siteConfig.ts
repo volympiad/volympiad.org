@@ -22,7 +22,7 @@ const DATABASE = 'https://db.volympiad.org';
 
 export const links = {
 	author: 'https://charlesran.com',
-	/** The Database is the only site whose code is public. */
+	/** Where the Database takes corrections and questions too, as issues. */
 	databaseCode: 'https://github.com/volympiad/database',
 	databaseFront: `${DATABASE}/`,
 	contribute: `${DATABASE}/contribute`,
